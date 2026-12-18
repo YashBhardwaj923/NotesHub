@@ -59,6 +59,41 @@
             --card-shadow-hover: 0 18px 36px -6px rgba(0, 0, 0, 0.6);
         }
 
+        /* Keep Bootstrap utility text, controls and borders in sync with our theme. */
+        html[data-theme="light"] {
+            color-scheme: light;
+            --bs-body-color: var(--text-primary);
+            --bs-body-bg: var(--bg-body);
+            --bs-secondary-color: var(--text-muted);
+            --bs-emphasis-color: var(--text-primary);
+            --bs-tertiary-color: var(--text-muted);
+            --bs-border-color: var(--border-color);
+            --bs-secondary-bg: var(--bg-surface-alt);
+            --bs-tertiary-bg: var(--bg-surface-alt);
+        }
+
+        html[data-theme="dark"] {
+            color-scheme: dark;
+            --bs-body-color: var(--text-primary);
+            --bs-body-bg: var(--bg-body);
+            --bs-secondary-color: var(--text-muted);
+            --bs-emphasis-color: var(--text-primary);
+            --bs-tertiary-color: var(--text-muted);
+            --bs-border-color: var(--border-color);
+            --bs-secondary-bg: var(--bg-surface-alt);
+            --bs-tertiary-bg: var(--bg-surface-alt);
+            --bs-link-color: #5eead4;
+            --bs-link-hover-color: #99f6e4;
+        }
+
+        html[data-theme="dark"] .text-muted {
+            color: var(--text-muted) !important;
+        }
+
+        html[data-theme="dark"] .text-secondary {
+            color: var(--text-secondary) !important;
+        }
+
         /* =========================================================
            2. BASE & TYPOGRAPHY
            ========================================================= */
@@ -377,19 +412,65 @@
            8. NOTES READER MODAL (SPLIT VIEW)
            ========================================================= */
         .notes-modal-content {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
             background-color: var(--bg-surface);
             color: var(--text-primary);
             border: 1px solid var(--border-color);
             border-radius: 18px;
             overflow: hidden;
             height: 88vh;
+            max-height: calc(100dvh - 2rem);
+        }
+
+        .notes-modal-header {
+            flex: 0 0 auto;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .notes-reader-heading {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .notes-reader-title-wrap {
+            min-width: 0;
+        }
+
+        .notes-reader-title-wrap .modal-title {
+            overflow-wrap: anywhere;
+        }
+
+        .notes-reader-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .notes-modal-body {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .reader-layout-row {
+            display: flex;
+            flex-wrap: nowrap;
+            width: 100%;
+            height: 100%;
+            min-height: 0;
         }
 
         .notes-sidebar {
+            min-width: 0;
             background-color: var(--bg-surface-alt);
             border-right: 1px solid var(--border-color);
             height: 100%;
             overflow-y: auto;
+            overscroll-behavior: contain;
         }
 
         .module-nav-item {
@@ -424,18 +505,225 @@
         }
 
         .notes-main-pane {
+            flex: 1 1 auto;
+            min-width: 0;
+            min-height: 0;
             height: 100%;
             overflow-y: auto;
+            overflow-x: hidden;
+            overscroll-behavior: contain;
             padding: 2rem;
             background-color: var(--bg-surface);
         }
 
+        #readerContentArea {
+            min-width: 0;
+            min-height: 100%;
+        }
+
         .note-iframe {
+            display: block;
             width: 100%;
+            height: 100%;
             min-height: 62vh;
             border: 1px solid var(--border-color);
             border-radius: 12px;
-            background: #ffffff;
+            background: var(--bg-surface);
+            color-scheme: light dark;
+        }
+
+        .note-article,
+        .note-article img,
+        .note-article video {
+            max-width: 100%;
+        }
+
+        .note-article img,
+        .note-article video {
+            height: auto;
+        }
+
+        .note-article pre,
+        .note-article .table-responsive {
+            max-width: 100%;
+            overflow-x: auto;
+        }
+
+        /* Tablet and phone: module navigation becomes a swipeable strip above the notes. */
+        @media (max-width: 991.98px) {
+            .notes-modal-content {
+                height: 100vh;
+                height: 100dvh;
+                max-height: 100dvh;
+                min-height: 0;
+                border: 0;
+                border-radius: 0;
+            }
+
+            .notes-modal-header {
+                padding: 0.85rem 1rem !important;
+            }
+
+            .notes-modal-body {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .reader-layout-row {
+                flex: 1 1 auto;
+                flex-direction: column;
+                flex-wrap: nowrap;
+                min-height: 0;
+            }
+
+            .notes-sidebar {
+                flex: 0 0 auto;
+                width: 100%;
+                max-width: 100%;
+                height: auto;
+                max-height: none;
+                padding: 0.65rem 0.85rem 0.25rem !important;
+                border-right: 0;
+                border-bottom: 1px solid var(--border-color);
+                overflow: hidden;
+            }
+
+            .notes-sidebar .modules-label {
+                margin-bottom: 0.4rem !important;
+                font-size: 0.68rem;
+            }
+
+            #readerModuleList {
+                display: flex;
+                flex-wrap: nowrap;
+                gap: 0.55rem;
+                width: 100%;
+                overflow-x: auto;
+                overflow-y: hidden;
+                padding: 0.1rem 0.1rem 0.55rem;
+                -webkit-overflow-scrolling: touch;
+                overscroll-behavior-x: contain;
+                scroll-snap-type: x proximity;
+            }
+
+            .module-nav-item {
+                flex: 0 0 min(78vw, 270px);
+                width: auto;
+                min-width: 0;
+                min-height: 62px;
+                margin: 0;
+                padding: 0.65rem 0.75rem;
+                border: 1px solid var(--border-color);
+                background: var(--bg-surface);
+                scroll-snap-align: start;
+            }
+
+            .notes-main-pane {
+                flex: 1 1 0;
+                width: 100%;
+                max-width: 100%;
+                height: auto;
+                min-height: 0;
+                padding: 1rem;
+                overflow-y: auto;
+            }
+
+            #readerContentArea {
+                height: 100%;
+                min-height: 0;
+            }
+
+            .note-iframe {
+                height: 100%;
+                min-height: 52vh;
+                border-radius: 10px;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .notes-modal-header {
+                position: relative;
+                padding: 0.75rem 3rem 0.75rem 0.9rem !important;
+                gap: 0.6rem;
+            }
+
+            .notes-reader-heading {
+                flex: 1 1 100%;
+                gap: 0.6rem !important;
+            }
+
+            .notes-reader-heading .course-icon-box {
+                flex: 0 0 38px;
+                width: 38px !important;
+                height: 38px !important;
+            }
+
+            .notes-reader-title-wrap .modal-title {
+                font-size: 0.98rem;
+                line-height: 1.25;
+            }
+
+            .notes-reader-title-wrap small {
+                display: block;
+                max-width: 100%;
+                overflow-wrap: anywhere;
+                font-size: 0.7rem;
+            }
+
+            .notes-reader-actions {
+                flex: 0 0 100%;
+                justify-content: flex-start;
+                margin: 0 !important;
+            }
+
+            .notes-modal-header > .btn-close {
+                position: absolute;
+                top: 0.95rem;
+                right: 0.9rem;
+                margin: 0;
+            }
+
+            .notes-sidebar {
+                padding: 0.55rem 0.7rem 0.15rem !important;
+            }
+
+            .notes-sidebar .modules-label {
+                font-size: 0.64rem;
+                margin-bottom: 0.25rem !important;
+            }
+
+            .module-nav-item {
+                flex-basis: min(82vw, 245px);
+                min-height: 58px;
+                padding: 0.55rem 0.65rem;
+                font-size: 0.82rem;
+            }
+
+            .module-nav-item small {
+                font-size: 0.68rem;
+            }
+
+            .notes-main-pane {
+                padding: 0.85rem;
+            }
+
+            .note-iframe {
+                min-height: 50vh;
+            }
+        }
+
+        @media (max-height: 620px) and (max-width: 991.98px) {
+            .notes-sidebar {
+                padding-top: 0.4rem !important;
+            }
+
+            .module-nav-item {
+                min-height: 52px;
+            }
+
+            .note-iframe {
+                min-height: 42vh;
+            }
         }
 
         /* Rich Formatted Sample HTML Notes Styling */
@@ -585,7 +873,7 @@
                     </div>
 
                     <div class="d-flex gap-2">
-                        <button type="button" id="themeToggleBtn" class="btn-icon-toggle" title="Toggle Dark/Light Theme">
+                        <button type="button" id="themeToggleBtn" class="btn-icon-toggle" title="Toggle Dark/Light Theme" aria-label="Switch to dark theme" aria-pressed="false">
                             <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
                         </button>
                     </div>
@@ -782,46 +1070,46 @@
     <!-- =========================================================
          INTERACTIVE NOTES READER MODAL (SPLIT VIEW)
          ========================================================= -->
-    <div class="modal fade" id="notesReaderModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-xl modal-dialog-centered modal-fullscreen-lg-down">
+    <div class="modal fade" id="notesReaderModal" tabindex="-1" aria-hidden="true" aria-labelledby="readerCourseTitle">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-fullscreen-lg-down notes-reader-dialog">
             <div class="modal-content notes-modal-content">
                 <!-- Modal Header -->
-                <div class="modal-header py-3 px-4 border-bottom" style="border-color: var(--border-color) !important;">
-                    <div class="d-flex align-items-center gap-3">
+                <div class="modal-header notes-modal-header py-3 px-4 border-bottom" style="border-color: var(--border-color) !important;">
+                    <div class="notes-reader-heading d-flex align-items-center gap-3">
                         <div id="readerCourseIcon" class="course-icon-box mb-0" style="width: 42px; height: 42px; font-size: 1.2rem;"></div>
-                        <div>
+                        <div class="notes-reader-title-wrap">
                             <h5 class="modal-title fw-bold mb-0" id="readerCourseTitle">Course Title</h5>
                             <small class="text-muted" id="readerModuleSubtitle">Select a module to start reading</small>
                         </div>
                     </div>
-                    <div class="d-flex align-items-center gap-2 ms-auto me-2">
-                        <button type="button" class="btn btn-outline-custom btn-sm py-1 px-2 d-none d-sm-inline-flex align-items-center gap-1" id="toggleFullscreenBtn" title="Toggle Fullscreen">
-                            <i class="bi bi-arrows-fullscreen"></i> <span class="d-none d-md-inline">Fullscreen</span>
+                    <div class="notes-reader-actions d-flex align-items-center gap-2 ms-auto me-2">
+                        <button type="button" class="btn btn-outline-custom btn-sm py-1 px-2 d-none d-lg-inline-flex align-items-center gap-1" id="toggleFullscreenBtn" title="Toggle Fullscreen" aria-label="Toggle reader fullscreen">
+                            <i class="bi bi-arrows-fullscreen"></i> <span>Fullscreen</span>
                         </button>
-                        <button type="button" class="btn btn-outline-custom btn-sm py-1 px-2 d-none d-md-inline-flex align-items-center gap-1" id="openNewTabBtn">
-                            <i class="bi bi-box-arrow-up-right"></i> Open in New Tab
+                        <button type="button" class="btn btn-outline-custom btn-sm py-1 px-2 d-none d-lg-inline-flex align-items-center gap-1" id="openNewTabBtn" aria-label="Open current note in a new tab">
+                            <i class="bi bi-box-arrow-up-right"></i> <span>Open in New Tab</span>
                         </button>
-                        <button type="button" class="btn btn-accent btn-sm py-1 px-2 d-inline-flex align-items-center gap-1" id="downloadNoteBtn">
-                            <i class="bi bi-download"></i> Download .html
+                        <button type="button" class="btn btn-accent btn-sm py-1 px-2 d-inline-flex align-items-center gap-1" id="downloadNoteBtn" aria-label="Download current note as an HTML file">
+                            <i class="bi bi-download"></i> <span class="d-none d-sm-inline">Download .html</span>
                         </button>
                     </div>
                     <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close" style="filter: var(--btn-close-filter, none);"></button>
                 </div>
 
                 <!-- Split View Body -->
-                <div class="modal-body p-0 flex-grow-1 overflow-hidden">
-                    <div class="row g-0 h-100">
+                <div class="modal-body notes-modal-body p-0 flex-grow-1 overflow-hidden">
+                    <div class="row g-0 h-100 reader-layout-row">
                         <!-- Left Sidebar: Module List -->
                         <div class="col-lg-4 col-xl-3 notes-sidebar p-3">
-                            <div class="text-uppercase fw-bold small text-muted px-2 mb-2">Course Modules</div>
-                            <div id="readerModuleList">
+                            <div class="modules-label text-uppercase fw-bold small text-muted px-2 mb-2">Course Modules</div>
+                            <div id="readerModuleList" role="group" aria-label="Course modules">
                                 <!-- Populated via jQuery -->
                             </div>
                         </div>
 
                         <!-- Right Main Pane: HTML Note Content -->
                         <div class="col-lg-8 col-xl-9 notes-main-pane">
-                            <div id="readerContentArea">
+                            <div id="readerContentArea" aria-live="polite" aria-atomic="true">
                                 <!-- Sample HTML Note OR Iframe loads here smoothly -->
                             </div>
                         </div>
@@ -1446,34 +1734,73 @@ show(0);
             // Set current year in footer
             $("#currentYear").text(new Date().getFullYear());
 
-            // 1. Initialize Theme from localStorage
-            const savedTheme = localStorage.getItem("vc_theme") || "light";
+            // 1. Initialize theme safely (localStorage can be unavailable in restricted contexts).
+            let savedTheme = "light";
+            try {
+                const storedTheme = localStorage.getItem("vc_theme");
+                if (storedTheme === "dark" || storedTheme === "light") savedTheme = storedTheme;
+            } catch (error) {
+                // Continue with the default light theme when browser storage is blocked.
+            }
             applyTheme(savedTheme);
 
             $("#themeToggleBtn").on("click", function () {
-                const current = $("html").attr("data-theme");
-                const next = current === "light" ? "dark" : "light";
-                applyTheme(next);
+                const current = document.documentElement.getAttribute("data-theme") || "light";
+                applyTheme(current === "light" ? "dark" : "light");
             });
 
+            function getCurrentTheme() {
+                return document.documentElement.getAttribute("data-theme") || "light";
+            }
+
             function applyTheme(theme) {
-                $("html").attr("data-theme", theme);
-                localStorage.setItem("vc_theme", theme);
-                if (theme === "dark") {
-                    $("#themeIcon").removeClass("bi-moon-stars-fill").addClass("bi-sun-fill");
-                    document.documentElement.style.setProperty("--btn-close-filter", "invert(1) grayscale(100%) brightness(200%)");
-                } else {
-                    $("#themeIcon").removeClass("bi-sun-fill").addClass("bi-moon-stars-fill");
-                    document.documentElement.style.setProperty("--btn-close-filter", "none");
+                const activeTheme = theme === "dark" ? "dark" : "light";
+                document.documentElement.setAttribute("data-theme", activeTheme);
+                document.documentElement.setAttribute("data-bs-theme", activeTheme);
+                document.documentElement.style.colorScheme = activeTheme;
+
+                try {
+                    localStorage.setItem("vc_theme", activeTheme);
+                } catch (error) {
+                    // The current page theme still works even if persistence is blocked.
                 }
-                syncIframeTheme(theme);
+
+                const isDark = activeTheme === "dark";
+                $("#themeIcon")
+                    .toggleClass("bi-moon-stars-fill", !isDark)
+                    .toggleClass("bi-sun-fill", isDark);
+                $("#themeToggleBtn")
+                    .attr("aria-pressed", String(isDark))
+                    .attr("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+                document.documentElement.style.setProperty(
+                    "--btn-close-filter",
+                    isDark ? "invert(1) grayscale(100%) brightness(200%)" : "none"
+                );
+
+                syncIframeTheme(activeTheme);
             }
 
             function syncIframeTheme(theme) {
-                const iframe = document.getElementById("studyGuideFrame");
-                if (iframe && iframe.contentDocument && iframe.contentDocument.documentElement) {
-                    iframe.contentDocument.documentElement.setAttribute("data-theme", theme);
-                }
+                document.querySelectorAll("#studyGuideFrame").forEach(function (iframe) {
+                    try {
+                        const frameDocument = iframe.contentDocument;
+                        if (!frameDocument || !frameDocument.documentElement) return;
+
+                        frameDocument.documentElement.setAttribute("data-theme", theme);
+                        frameDocument.documentElement.setAttribute("data-bs-theme", theme);
+                        frameDocument.documentElement.style.colorScheme = theme;
+                    } catch (error) {
+                        // Cross-origin HTML files cannot be styled by the parent page (browser security).
+                    }
+                });
+            }
+
+            function bindIframeThemeSync(iframe) {
+                if (!iframe) return;
+                iframe.addEventListener("load", function () {
+                    // Read the latest theme at load time rather than a stale value captured earlier.
+                    syncIframeTheme(getCurrentTheme());
+                });
             }
 
             // 2. Render Courses Grid & Update Stats
@@ -1560,7 +1887,11 @@ show(0);
             });
 
             // 5. Open Interactive Notes Reader Modal
-            const notesModal = new bootstrap.Modal(document.getElementById("notesReaderModal"));
+            const notesModalElement = document.getElementById("notesReaderModal");
+            const notesModal = new bootstrap.Modal(notesModalElement);
+            notesModalElement.addEventListener("shown.bs.modal", function () {
+                syncIframeTheme(getCurrentTheme());
+            });
 
             $(document).on("click", ".open-course-btn", function () {
                 const courseId = $(this).data("course-id");
@@ -1576,7 +1907,7 @@ show(0);
                 const $list = $("#readerModuleList").empty();
                 course.modules.forEach((mod, idx) => {
                     $list.append(`
-                        <button class="module-nav-item ${idx === 0 ? "active" : ""}" data-mod-id="${mod.id}">
+                        <button type="button" class="module-nav-item ${idx === 0 ? "active" : ""}" data-mod-id="${mod.id}" aria-pressed="${idx === 0 ? "true" : "false"}">
                             <i class="bi bi-file-earmark-text mt-1"></i>
                             <div>
                                 <div class="fw-semibold">${mod.title}</div>
@@ -1588,15 +1919,18 @@ show(0);
 
                 if (course.modules.length > 0) {
                     loadModuleContent(course.modules[0]);
+                } else {
+                    $("#readerContentArea").html('<p class="text-muted mb-0">No modules are available for this course yet.</p>');
                 }
+                $("#readerModuleList").scrollLeft(0);
                 notesModal.show();
             });
 
             // Switch module inside reader sidebar
             $(document).on("click", ".module-nav-item", function () {
                 if (!currentOpenCourse) return;
-                $(".module-nav-item").removeClass("active");
-                $(this).addClass("active");
+                $(".module-nav-item").removeClass("active").attr("aria-pressed", "false");
+                $(this).addClass("active").attr("aria-pressed", "true");
                 const modId = $(this).data("mod-id");
                 const mod = currentOpenCourse.modules.find(m => m.id === modId);
                 if (mod) loadModuleContent(mod);
@@ -1606,28 +1940,50 @@ show(0);
                 currentOpenModule = mod;
                 $("#readerModuleSubtitle").text(mod.title);
                 const $pane = $("#readerContentArea");
-                const currentTheme = $("html").attr("data-theme") || "light";
 
-                $pane.fadeOut(150, function () {
+                // Stop any pending transition so rapid module taps cannot leave the pane hidden.
+                $pane.stop(true, true).fadeOut(120, function () {
                     if (mod.htmlDoc) {
-                        // Embed complete interactive HTML Study Guide using iframe srcdoc
-                        $pane.html(`<iframe id="studyGuideFrame" class="note-iframe" style="min-height: 70vh;" title="${mod.title}"></iframe>`);
-                        const iframe = document.getElementById("studyGuideFrame");
-                        iframe.onload = function () {
-                            syncIframeTheme(currentTheme);
-                        };
-                        iframe.srcdoc = mod.htmlDoc;
+                        // Embedded study guides are same-origin srcdoc documents and support data-theme.
+                        const $frame = $("<iframe>", {
+                            id: "studyGuideFrame",
+                            class: "note-iframe",
+                            title: mod.title,
+                            loading: "eager"
+                        });
+                        bindIframeThemeSync($frame[0]);
+                        $frame.attr("srcdoc", mod.htmlDoc);
+                        $pane.empty().append($frame);
                     } else if (mod.filePath) {
-                        $pane.html(`
-                            <div class="alert alert-light border small d-flex justify-content-between align-items-center mb-3" style="background: var(--bg-surface-alt); border-color: var(--border-color) !important; color: var(--text-secondary);">
-                                <span><i class="bi bi-folder2-open me-1"></i> Loading local file: <code>${mod.filePath}</code></span>
-                            </div>
-                            <iframe id="studyGuideFrame" src="${mod.filePath}" class="note-iframe" title="${mod.title}"></iframe>
-                        `);
+                        const $status = $(
+                            '<div class="alert alert-light border small d-flex justify-content-between align-items-center mb-3 note-file-status"></div>'
+                        ).css({
+                            background: "var(--bg-surface-alt)",
+                            borderColor: "var(--border-color)",
+                            color: "var(--text-secondary)"
+                        });
+                        $("<span>")
+                            .append('<i class="bi bi-folder2-open me-1"></i>')
+                            .append(document.createTextNode("Loading local file: "))
+                            .append($("<code>").text(mod.filePath))
+                            .appendTo($status);
+
+                        const $frame = $("<iframe>", {
+                            id: "studyGuideFrame",
+                            class: "note-iframe",
+                            title: mod.title,
+                            loading: "eager"
+                        });
+                        bindIframeThemeSync($frame[0]);
+                        $frame.attr("src", mod.filePath);
+                        $pane.empty().append($status, $frame);
                     } else {
-                        $pane.html(mod.htmlContent || "<p>No content available for this module.</p>");
+                        $pane.html(mod.htmlContent || '<p class="text-muted">No content available for this module.</p>');
                     }
-                    $pane.fadeIn(220);
+
+                    $pane.fadeIn(180);
+                    $pane.scrollTop(0);
+                    $(".notes-main-pane").scrollTop(0);
                 });
             }
 
