@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VedicCoding Notes Hub | Complete Course & HTML Notes Portal</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           1. THEME VARIABLES (Light & Dark Mode)
+           ========================================================= */
+        :root {
+            --bg-body: #f8f9fc;
+            --bg-surface: #ffffff;
+            --bg-surface-alt: #f1f5f9;
+            --bg-navbar: rgba(255, 255, 255, 0.92);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --accent-primary: #0f766e;       /* Refined Teal */
+            --accent-primary-hover: #115e59;
+            --accent-secondary: #4f46e5;     /* Subtle Indigo */
+            --accent-soft: #f0fdfa;
+            --navy-deep: #0f172a;
+            --code-bg: #1e293b;
+            --code-text: #f8fafc;
+            --card-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+            --card-shadow-hover: 0 18px 36px -6px rgba(15, 23, 42, 0.12);
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #0b1120;
+            --bg-surface: #131c31;
+            --bg-surface-alt: #1e293b;
+            --bg-navbar: rgba(11, 17, 32, 0.92);
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-color: #1e293b;
+            --accent-primary: #14b8a6;
+            --accent-primary-hover: #2dd4bf;
+            --accent-secondary: #818cf8;
+            --accent-soft: rgba(20, 184, 166, 0.12);
+            --navy-deep: #020617;
+            --code-bg: #020617;
+            --code-text: #e2e8f0;
+            --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+            --card-shadow-hover: 0 18px 36px -6px rgba(0, 0, 0, 0.6);
+        }
+
+        /* =========================================================
+           2. BASE & TYPOGRAPHY
+           ========================================================= */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, h5, h6, .navbar-brand {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        code, pre {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* =========================================================
+           3. NAVBAR
+           ========================================================= */
+        .navbar-custom {
+            background-color: var(--bg-navbar);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.35rem;
+            color: var(--text-primary) !important;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-secondary) !important;
+            transition: color 0.2s ease;
+            padding: 0.5rem 0.9rem !important;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent-primary) !important;
+        }
+
+        .search-wrapper {
+            position: relative;
+        }
+
+        .search-wrapper i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .search-input {
+            background-color: var(--bg-surface-alt);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 999px;
+            padding-left: 36px;
+            padding-right: 16px;
+            font-size: 0.9rem;
+            transition: all 0.25s ease;
+        }
+
+        .search-input:focus {
+            background-color: var(--bg-surface);
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+            color: var(--text-primary);
+        }
+
+        .btn-icon-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .btn-icon-toggle:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            transform: translateY(-1px);
+        }
+
+        /* =========================================================
+           4. HERO SECTION
+           ========================================================= */
+        .hero-section {
+            padding: 5.5rem 0 4.5rem;
+            position: relative;
+            background:
+                radial-gradient(circle at 10% 20%, rgba(15, 118, 110, 0.08), transparent 40%),
+                radial-gradient(circle at 90% 10%, rgba(79, 70, 229, 0.08), transparent 40%);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            background-color: var(--accent-soft);
+            color: var(--accent-primary);
+            font-weight: 600;
+            font-size: 0.85rem;
+            border: 1px solid rgba(15, 118, 110, 0.2);
+        }
+
+        .hero-title {
+            font-size: clamp(2.1rem, 4.5vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.15;
+            color: var(--text-primary);
+        }
+
+        .hero-title span {
+            background: linear-gradient(120deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.25rem 1.5rem;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.25s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+        }
+
+        /* =========================================================
+           5. BUTTONS & FILTER PILLS
+           ========================================================= */
+        .btn-accent {
+            background-color: var(--accent-primary);
+            color: #ffffff;
+            border: none;
+            font-weight: 600;
+            border-radius: 10px;
+            padding: 0.65rem 1.4rem;
+            transition: all 0.25s ease;
+        }
+
+        .btn-accent:hover {
+            background-color: var(--accent-primary-hover);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -4px rgba(15, 118, 110, 0.35);
+        }
+
+        .btn-outline-custom {
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            font-weight: 600;
+            border-radius: 10px;
+            padding: 0.65rem 1.4rem;
+            transition: all 0.25s ease;
+        }
+
+        .btn-outline-custom:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            transform: translateY(-2px);
+        }
+
+        .filter-pill {
+            background-color: var(--bg-surface);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            padding: 0.5rem 1.25rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .filter-pill:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .filter-pill.active {
+            background-color: var(--accent-primary);
+            color: #ffffff;
+            border-color: var(--accent-primary);
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+        }
+
+        /* =========================================================
+           6. COURSE CARDS
+           ========================================================= */
+        .course-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 1.75rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--card-shadow-hover);
+            border-color: var(--accent-primary);
+        }
+
+        .course-icon-box {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .course-badge {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            background-color: var(--bg-surface-alt);
+            color: var(--text-secondary);
+        }
+
+        .module-preview-list {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0 1.5rem;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .module-preview-list li {
+            padding: 0.28rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .module-preview-list li i {
+            color: var(--accent-primary);
+            font-size: 0.9rem;
+        }
+
+        /* =========================================================
+           7. FEATURES & FOOTER
+           ========================================================= */
+        .feature-box {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.75rem;
+            height: 100%;
+            transition: all 0.25s ease;
+        }
+
+        .feature-box:hover {
+            border-color: var(--accent-secondary);
+            transform: translateY(-4px);
+        }
+
+        .footer-custom {
+            background-color: var(--bg-surface);
+            border-top: 1px solid var(--border-color);
+            padding: 3.5rem 0 2rem;
+            color: var(--text-secondary);
+        }
+
+        /* =========================================================
+           8. NOTES READER MODAL (SPLIT VIEW)
+           ========================================================= */
+        .notes-modal-content {
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            overflow: hidden;
+            height: 88vh;
+        }
+
+        .notes-sidebar {
+            background-color: var(--bg-surface-alt);
+            border-right: 1px solid var(--border-color);
+            height: 100%;
+            overflow-y: auto;
+        }
+
+        .module-nav-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            width: 100%;
+            text-align: left;
+            padding: 0.85rem 1rem;
+            border: none;
+            border-radius: 12px;
+            background: transparent;
+            color: var(--text-secondary);
+            margin-bottom: 0.35rem;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+
+        .module-nav-item:hover {
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+        }
+
+        .module-nav-item.active {
+            background-color: var(--accent-primary);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+        }
+
+        .module-nav-item.active small {
+            color: rgba(255, 255, 255, 0.85) !important;
+        }
+
+        .notes-main-pane {
+            height: 100%;
+            overflow-y: auto;
+            padding: 2rem;
+            background-color: var(--bg-surface);
+        }
+
+        .note-iframe {
+            width: 100%;
+            min-height: 62vh;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        /* Rich Formatted Sample HTML Notes Styling */
+        .note-article h3 {
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .note-article h4 {
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.6rem;
+            color: var(--accent-primary);
+        }
+
+        .note-article p, .note-article li {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .note-callout {
+            background-color: var(--accent-soft);
+            border-left: 4px solid var(--accent-primary);
+            padding: 1rem 1.25rem;
+            border-radius: 0 12px 12px 0;
+            margin: 1.25rem 0;
+        }
+
+        .code-block-wrapper {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 1.25rem 0;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .code-block-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.55rem 1rem;
+            background-color: rgba(255, 255, 255, 0.06);
+            font-size: 0.8rem;
+            color: #cbd5e1;
+        }
+
+        .code-block-wrapper pre {
+            margin: 0;
+            padding: 1rem 1.25rem;
+            overflow-x: auto;
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+
+        .note-table {
+            border-color: var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .note-table th {
+            background-color: var(--bg-surface-alt);
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .note-table td {
+            background-color: var(--bg-surface);
+            color: var(--text-secondary);
+        }
+
+        /* =========================================================
+           9. SCROLL REVEAL ANIMATION
+           ========================================================= */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Modal Form Controls */
+        .modal-content-custom {
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+        }
+
+        .form-control-custom, .form-select-custom {
+            background-color: var(--bg-surface-alt);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 10px;
+        }
+
+        .form-control-custom:focus, .form-select-custom:focus {
+            background-color: var(--bg-surface);
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+            color: var(--text-primary);
+        }
+
+        /* Toast Notification */
+        .toast-container-custom {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 2000;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================================
+         STICKY RESPONSIVE NAVBAR
+         ========================================================= -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top py-2">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <span class="brand-icon"><i class="bi bi-journal-code"></i></span>
+                <span>VedicCoding <span style="color: var(--accent-primary);">Notes</span></span>
+            </a>
+
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-label="Toggle navigation">
+                <i class="bi bi-list fs-2" style="color: var(--text-primary);"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#courses">Courses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+
+                <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-2">
+                    <div class="search-wrapper">
+                        <i class="bi bi-search"></i>
+                        <input type="text" id="liveSearchInput" class="form-control search-input" placeholder="Search courses or modules...">
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="button" id="themeToggleBtn" class="btn-icon-toggle" title="Toggle Dark/Light Theme">
+                            <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- =========================================================
+         HERO SECTION
+         ========================================================= -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-7 reveal visible">
+                    <div class="hero-badge mb-3">
+                        <i class="bi bi-stars"></i> Interactive .HTML Module Reader
+                    </div>
+                    <h1 class="hero-title mb-3">
+                        All Your Course Notes, Organized in <span>One Classic Hub.</span>
+                    </h1>
+                    <p class="lead mb-4" style="color: var(--text-secondary); max-width: 580px;">
+                        A clean, responsive learning portal crafted for students to explore structured modules, read rich HTML notes with live code blocks, and download files instantly.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#courses" class="btn btn-accent d-inline-flex align-items-center gap-2">
+                            <i class="bi bi-compass"></i> Explore Courses
+                        </a>
+                        <a href="#features" class="btn btn-outline-custom d-inline-flex align-items-center gap-2">
+                            <i class="bi bi-info-circle"></i> How It Works
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-5 reveal visible">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="stat-card">
+                                <div class="d-flex align-items-center gap-2 mb-2 text-muted small fw-semibold">
+                                    <i class="bi bi-collection-play fs-5" style="color: var(--accent-primary);"></i> Courses
+                                </div>
+                                <h2 class="fw-bold mb-0" id="statCoursesCount">4</h2>
+                                <small class="text-muted">Structured Tracks</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="stat-card">
+                                <div class="d-flex align-items-center gap-2 mb-2 text-muted small fw-semibold">
+                                    <i class="bi bi-layers fs-5" style="color: var(--accent-secondary);"></i> Modules
+                                </div>
+                                <h2 class="fw-bold mb-0" id="statModulesCount">18</h2>
+                                <small class="text-muted">Ready to Study</small>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="stat-card d-flex align-items-center justify-content-between">
+                                <div>
+                                    <div class="fw-bold fs-5">100% Free HTML Notes</div>
+                                    <small class="text-muted">Read inline, open in new tab, or download as <code>.html</code></small>
+                                </div>
+                                <div class="course-icon-box mb-0" style="background: var(--accent-soft); color: var(--accent-primary);">
+                                    <i class="bi bi-filetype-html"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         COURSES SECTION WITH CATEGORY FILTERS
+         ========================================================= -->
+    <section id="courses" class="py-5 my-3">
+        <div class="container">
+            <div class="row align-items-end mb-4 reveal">
+                <div class="col-lg-6">
+                    <span class="text-uppercase fw-bold small" style="color: var(--accent-primary); letter-spacing: 0.08em;">Course Library</span>
+                    <h2 class="fw-bold mt-1 mb-0">Browse Complete Course Notes</h2>
+                </div>
+                <div class="col-lg-6 text-lg-end mt-3 mt-lg-0">
+                    <span class="text-muted small" id="resultsCounter">Showing all 4 courses</span>
+                </div>
+            </div>
+
+            <!-- Interactive Category Filter Pills (jQuery powered) -->
+            <div class="d-flex flex-wrap gap-2 mb-4 reveal" id="categoryFilterBar">
+                <button class="filter-pill active" data-category="all">All Courses</button>
+                <button class="filter-pill" data-category="programming">Programming</button>
+                <button class="filter-pill" data-category="data">Data & Analytics</button>
+                <button class="filter-pill" data-category="marketing">Marketing</button>
+                <button class="filter-pill" data-category="office">Office Tools</button>
+            </div>
+
+            <!-- Courses Grid -->
+            <div class="row g-4" id="coursesGrid">
+                <!-- Dynamically rendered by jQuery from coursesData -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="emptySearchState" class="text-center py-5 d-none">
+                <i class="bi bi-search fs-1 text-muted"></i>
+                <h4 class="mt-3 fw-bold">No matching courses or modules found</h4>
+                <p class="text-muted">Try searching with another keyword like "Python", "Pandas", "SEO", or "Excel".</p>
+                <button class="btn btn-outline-custom btn-sm" id="resetFiltersBtn">Reset Filters</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         FEATURES SECTION
+         ========================================================= -->
+    <section id="features" class="py-5" style="background-color: var(--bg-surface-alt); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+        <div class="container">
+            <div class="text-center max-w-2xl mx-auto mb-5 reveal">
+                <span class="text-uppercase fw-bold small" style="color: var(--accent-primary); letter-spacing: 0.08em;">Built For Instructors & Students</span>
+                <h2 class="fw-bold mt-1">Why Use VedicCoding Notes Hub?</h2>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="feature-box">
+                        <div class="course-icon-box" style="background: rgba(15, 118, 110, 0.12); color: var(--accent-primary);">
+                            <i class="bi bi-file-earmark-code"></i>
+                        </div>
+                        <h5 class="fw-bold">Plug-in Local .HTML Notes</h5>
+                        <p class="text-muted mb-0">Simply add your local file path (e.g., <code>notes/python/module1.html</code>) inside the <code>coursesData</code> object and it opens seamlessly inside the built-in iframe reader.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="feature-box">
+                        <div class="course-icon-box" style="background: rgba(79, 70, 229, 0.12); color: var(--accent-secondary);">
+                            <i class="bi bi-layout-sidebar-inset"></i>
+                        </div>
+                        <h5 class="fw-bold">Split-View Notes Reader</h5>
+                        <p class="text-muted mb-0">Distraction-free modal reader with a collapsible module sidebar, smooth jQuery transitions, one-click code copy buttons, and download/new-tab actions.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="feature-box">
+                        <div class="course-icon-box" style="background: rgba(234, 88, 12, 0.12); color: #ea580c;">
+                            <i class="bi bi-palette2"></i>
+                        </div>
+                        <h5 class="fw-bold">Light & Dark Theme</h5>
+                        <p class="text-muted mb-0">Comfortable reading during both day and night sessions with CSS custom properties saved automatically in your browser's local storage.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         FOOTER
+         ========================================================= -->
+    <footer id="contact" class="footer-custom">
+        <div class="container">
+            <div class="row g-4 pb-4 border-bottom" style="border-color: var(--border-color) !important;">
+                <div class="col-lg-5">
+                    <a class="navbar-brand mb-3" href="#home">
+                        <span class="brand-icon"><i class="bi bi-journal-code"></i></span>
+                        <span>VedicCoding <span style="color: var(--accent-primary);">Notes</span></span>
+                    </a>
+                    <p class="small" style="max-width: 360px;">
+                        An open, clean, and typography-first course notes portal designed to host HTML study material for Python Full Stack, Data Analysis, Digital Marketing, and Advanced Excel.
+                    </p>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h6 class="fw-bold mb-3" style="color: var(--text-primary);">Quick Links</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2">
+                        <li><a href="#home" class="text-decoration-none text-reset">Home</a></li>
+                        <li><a href="#courses" class="text-decoration-none text-reset">All Courses</a></li>
+                        <li><a href="#features" class="text-decoration-none text-reset">Features</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-4">
+                    <h6 class="fw-bold mb-3" style="color: var(--text-primary);">Connect & Support</h6>
+                    <p class="small mb-2"><i class="bi bi-envelope me-2"></i> support@vediccoding.example</p>
+                    <p class="small mb-3"><i class="bi bi-geo-alt me-2"></i> India</p>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="btn-icon-toggle" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                        <a href="#" class="btn-icon-toggle" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="btn-icon-toggle" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center pt-3 small">
+                <p class="mb-0">&copy; <span id="currentYear"></span> VedicCoding Notes Hub. All rights reserved.</p>
+                <p class="mb-0">Built with Bootstrap 5, jQuery & Modern CSS</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         INTERACTIVE NOTES READER MODAL (SPLIT VIEW)
+         ========================================================= -->
+    <div class="modal fade" id="notesReaderModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-fullscreen-lg-down">
+            <div class="modal-content notes-modal-content">
+                <!-- Modal Header -->
+                <div class="modal-header py-3 px-4 border-bottom" style="border-color: var(--border-color) !important;">
+                    <div class="d-flex align-items-center gap-3">
+                        <div id="readerCourseIcon" class="course-icon-box mb-0" style="width: 42px; height: 42px; font-size: 1.2rem;"></div>
+                        <div>
+                            <h5 class="modal-title fw-bold mb-0" id="readerCourseTitle">Course Title</h5>
+                            <small class="text-muted" id="readerModuleSubtitle">Select a module to start reading</small>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 ms-auto me-2">
+                        <button type="button" class="btn btn-outline-custom btn-sm py-1 px-2 d-none d-sm-inline-flex align-items-center gap-1" id="toggleFullscreenBtn" title="Toggle Fullscreen">
+                            <i class="bi bi-arrows-fullscreen"></i> <span class="d-none d-md-inline">Fullscreen</span>
+                        </button>
+                        <button type="button" class="btn btn-outline-custom btn-sm py-1 px-2 d-none d-md-inline-flex align-items-center gap-1" id="openNewTabBtn">
+                            <i class="bi bi-box-arrow-up-right"></i> Open in New Tab
+                        </button>
+                        <button type="button" class="btn btn-accent btn-sm py-1 px-2 d-inline-flex align-items-center gap-1" id="downloadNoteBtn">
+                            <i class="bi bi-download"></i> Download .html
+                        </button>
+                    </div>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close" style="filter: var(--btn-close-filter, none);"></button>
+                </div>
+
+                <!-- Split View Body -->
+                <div class="modal-body p-0 flex-grow-1 overflow-hidden">
+                    <div class="row g-0 h-100">
+                        <!-- Left Sidebar: Module List -->
+                        <div class="col-lg-4 col-xl-3 notes-sidebar p-3">
+                            <div class="text-uppercase fw-bold small text-muted px-2 mb-2">Course Modules</div>
+                            <div id="readerModuleList">
+                                <!-- Populated via jQuery -->
+                            </div>
+                        </div>
+
+                        <!-- Right Main Pane: HTML Note Content -->
+                        <div class="col-lg-8 col-xl-9 notes-main-pane">
+                            <div id="readerContentArea">
+                                <!-- Sample HTML Note OR Iframe loads here smoothly -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container-custom" id="toastContainer"></div>
+
+    <!-- jQuery 3.7.1 -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /* =========================================================================
+           COURSE & NOTES DATA OBJECT (`coursesData`)
+           -------------------------------------------------------------------------
+           HOW TO PLUG IN YOUR OWN .HTML FILES:
+           For any module below, simply add the `filePath` property pointing to your
+           local HTML file, for example:
+               filePath: "notes/python/module1-core-python.html"
+           When `filePath` is provided, the Notes Reader will automatically load
+           that file inside an <iframe> instead of the sample inline `htmlContent`.
+           ========================================================================= */
+        const coursesData = [
+            {
+                id: "python-fullstack",
+                title: "Python Full Stack",
+                category: "programming",
+                categoryLabel: "Programming",
+                icon: "bi-filetype-py",
+                iconBg: "rgba(15, 118, 110, 0.12)",
+                iconColor: "#0f766e",
+                description: "Master end-to-end web development with Python, Django, REST APIs, modern frontend, and MySQL databases.",
+                modules: [
+                    {
+                        id: "py-1",
+                        title: "Module 1: Core Python Fundamentals",
+                        meta: "20 min read • Basics & Loops",
+                        // filePath: "notes/python/core-python.html", // <-- Uncomment & set your local path
+                        htmlContent: `
+                            <article class="note-article">
+                                <span class="course-badge mb-2 d-inline-block">Python Full Stack • Module 1</span>
+                                <h3>Core Python Fundamentals</h3>
+                                <p>Python is a high-level, interpreted programming language known for its clean readability and versatile ecosystem covering web apps, automation, and AI.</p>
+                                <div class="note-callout">
+                                    <strong><i class="bi bi-lightbulb me-1"></i> Pro Tip:</strong> Always use meaningful variable names and follow PEP 8 indentation (4 spaces per level).
+                                </div>
+                                <h4>Variables & Data Types</h4>
+                                <p>Python uses dynamic typing, meaning you do not need to declare variable types explicitly:</p>
+                                <div class="code-block-wrapper">
+                                    <div class="code-block-header">
+                                        <span>python_basics.py</span>
+                                        <button class="btn btn-sm btn-outline-light py-0 px-2 copy-code-btn"><i class="bi bi-clipboard"></i> Copy</button>
+                                    </div>
+                                    <pre><code>student_name = "Aarav"
+course_fee = 4999.50
+is_enrolled = True
+modules = ["Core Python", "Django", "MySQL"]
+
+print(f"{student_name} is enrolled in {len(modules)} modules.")</code></pre>
+                                </div>
+                                <h4>Core Built-in Collections</h4>
+                                <div class="table-responsive">
+                                    <table class="table table-bordered note-table mt-2">
+                                        <thead>
+                                            <tr><th>Type</th><th>Ordered</th><th>Mutable</th><th>Example</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td><code>list</code></td><td>Yes</td><td>Yes</td><td><code>[1, 2, 3]</code></td></tr>
+                                            <tr><td><code>tuple</code></td><td>Yes</td><td>No</td><td><code>(1, 2, 3)</code></td></tr>
+                                            <tr><td><code>set</code></td><td>No</td><td>Yes</td><td><code>{1, 2, 3}</code></td></tr>
+                                            <tr><td><code>dict</code></td><td>Yes</td><td>Yes</td><td><code>{"key": "value"}</code></td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </article>
+                        `
+                    },
+                    {
+                        id: "py-2",
+                        title: "Module 2: Advanced Python & OOP",
+                        meta: "30 min read • Classes & Decorators",
+                        htmlContent: `
+                            <article class="note-article">
+                                <h3>Object-Oriented Programming (OOP)</h3>
+                                <p>OOP helps structure complex backends using Classes, Objects, Inheritance, Encapsulation, and Polymorphism.</p>
+                                <div class="code-block-wrapper">
+                                    <div class="code-block-header">
+                                        <span>oop_example.py</span>
+                                        <button class="btn btn-sm btn-outline-light py-0 px-2 copy-code-btn"><i class="bi bi-clipboard"></i> Copy</button>
+                                    </div>
+                                    <pre><code>class Course:
+    def __init__(self, title, duration):
+        self.title = title
+        self.duration = duration
+
+    def info(self):
+        return f"{self.title} ({self.duration})"
+
+c1 = Course("Python Full Stack", "6 Months")
+print(c1.info())</code></pre>
+                                </div>
+                            </article>
+                        `
+                    },
+                    {
+                        id: "py-3",
+                        title: "Module 3: Django & Backend APIs",
+                        meta: "35 min read • MVT Architecture",
+                        htmlContent: `<article class="note-article"><h3>Django MVT Architecture</h3><p>Django follows the <strong>Model-View-Template</strong> design pattern, allowing rapid development of secure, scalable web applications.</p><div class="note-callout"><strong>Command:</strong> Run <code>django-admin startproject mysite</code> to scaffold a new project quickly.</div></article>`
+                    },
+                    {
+                        id: "py-4",
+                        title: "Module 4: HTML, CSS & JavaScript",
+                        meta: "25 min read • Responsive UI",
+                        htmlContent: `<article class="note-article"><h3>Frontend Essentials</h3><p>Combine semantic HTML5, Flexbox/Grid CSS3, and modern ES6+ JavaScript with Bootstrap 5 to build mobile-first interfaces.</p></article>`
+                    },
+                    {
+                        id: "py-5",
+                        title: "Module 5: MySQL Database Integration",
+                        meta: "25 min read • Queries & Joins",
+                        htmlContent: `<article class="note-article"><h3>Working with MySQL</h3><p>Learn CRUD operations, primary/foreign keys, normalization, and connecting MySQL with Django ORM.</p></article>`
+                    }
+                ]
+            },
+            {
+                id: "data-analysis",
+                title: "Data Analysis",
+                category: "data",
+                categoryLabel: "Data & Analytics",
+                icon: "bi-bar-chart-line",
+                iconBg: "rgba(79, 70, 229, 0.12)",
+                iconColor: "#4f46e5",
+                description: "Transform raw datasets into actionable business insights using Pandas, NumPy, Matplotlib, MySQL, and Statistics.",
+                modules: [
+                    {
+                        id: "da-1",
+                        title: "Module 1: Pandas DataFrames",
+                        meta: "25 min read • Cleaning & Filtering",
+                        // filePath: "notes/data-analysis/pandas.html",
+                        htmlContent: `
+                            <article class="note-article">
+                                <span class="course-badge mb-2 d-inline-block">Data Analysis • Module 1</span>
+                                <h3>Data Manipulation with Pandas</h3>
+                                <p>Pandas provides powerful data structures like <code>Series</code> and <code>DataFrame</code> for fast data cleaning, grouping, and exploration.</p>
+                                <div class="code-block-wrapper">
+                                    <div class="code-block-header">
+                                        <span>pandas_intro.py</span>
+                                        <button class="btn btn-sm btn-outline-light py-0 px-2 copy-code-btn"><i class="bi bi-clipboard"></i> Copy</button>
+                                    </div>
+                                    <pre><code>import pandas as pd
+
+df = pd.read_csv("sales_data.csv")
+print(df.head())
+
+# Group revenue by region
+region_sales = df.groupby("Region")["Revenue"].sum()
+print(region_sales)</code></pre>
+                                </div>
+                            </article>
+                        `
+                    },
+                    {
+                        id: "da-2",
+                        title: "Module 2: NumPy Arrays & Math",
+                        meta: "20 min read • Vectorization",
+                        htmlContent: `<article class="note-article"><h3>NumPy Basics</h3><p>NumPy enables high-performance multidimensional array operations with vectorized mathematical functions.</p></article>`
+                    },
+                    {
+                        id: "da-3",
+                        title: "Module 3: Matplotlib Visualizations",
+                        meta: "20 min read • Charts & Plots",
+                        htmlContent: `<article class="note-article"><h3>Visualizing Trends</h3><p>Create line charts, bar graphs, histograms, and scatter plots to communicate insights clearly.</p></article>`
+                    },
+                    {
+                        id: "da-4",
+                        title: "Module 4: SQL for Analysts",
+                        meta: "30 min read • Aggregations",
+                        htmlContent: `<article class="note-article"><h3>SQL Queries & Window Functions</h3><p>Use <code>GROUP BY</code>, <code>HAVING</code>, and window functions like <code>RANK()</code> to analyze tabular data directly in MySQL.</p></article>`
+                    },
+                    {
+                        id: "da-5",
+                        title: "Module 5: Applied Statistics",
+                        meta: "25 min read • Mean, Median & Variance",
+                        htmlContent: `<article class="note-article"><h3>Descriptive Statistics</h3><p>Understand central tendency, standard deviation, correlation, and hypothesis testing fundamentals.</p></article>`
+                    }
+                ]
+            },
+            {
+                id: "digital-marketing",
+                title: "Digital Marketing",
+                category: "marketing",
+                categoryLabel: "Marketing",
+                icon: "bi-megaphone",
+                iconBg: "rgba(234, 88, 12, 0.12)",
+                iconColor: "#ea580c",
+                description: "Complete 5-module interactive study guide covering Fundamentals, Websites & Landing Pages, SEO, Social Media Marketing, and Content Creation.",
+                modules: [
+                    {
+                        id: "dm-1",
+                        title: "Module 1: Digital Marketing Fundamentals",
+                        fileName: "Digital Marketing Fundamentals Module 1 Study Guide.html",
+                        meta: "Interactive Guide • 9 Tabs & Projects",
+                        htmlDoc: `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Module 1: Digital Marketing Fundamentals Study Guide</title>
+<style>
+:root{--bg:#f3f8fb;--card:#fff;--tx:#17212b;--tx2:#475569;--tx3:#8190a3;--bd:#dfe8ef;--ac:#0b7fc0;--acs:#e6f3fb;--ex:#ecfaf3;--exb:#0f6b46;--tip:#fff6e5;--tipb:#8a5200}
+:root[data-theme="dark"]{--bg:#0f161d;--card:#18222c;--tx:#eaf2f8;--tx2:#aebccb;--tx3:#8190a3;--bd:#2a3846;--ac:#5cc0f5;--acs:#17303f;--ex:#12302a;--exb:#5fdba5;--tip:#352a12;--tipb:#ffc56b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+.hero{background:linear-gradient(135deg,#0b7fc0,#12a4a0 55%,#4f46e5);color:#fff;border-radius:20px;padding:26px 24px;margin-bottom:18px}
+.hero small{opacity:.9;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.hero h1{margin:6px 0;font-size:26px;line-height:1.25}
+.hero p{margin:0;opacity:.95;font-size:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;position:sticky;top:0;background:var(--bg);z-index:5}
+.tab{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx2);padding:8px 14px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.tab.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+:root[data-theme="dark"] .tab.on,:root[data-theme="dark"] .n{color:#0f161d}
+.sec{display:none}.sec.on{display:block}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--acs);color:var(--ac);margin-bottom:8px}
+h2{font-size:17px;margin:0 0 8px}
+p{margin:0 0 8px;color:var(--tx2)}b{color:var(--tx)}
+ul{margin:6px 0 8px;padding-left:20px;color:var(--tx2)}li{margin-bottom:4px}
+.ex,.tip{border-radius:12px;padding:11px 14px;font-size:14px;margin-top:10px;color:var(--tx2)}
+.ex{background:var(--ex);border-left:4px solid var(--exb)}
+.ex::before{content:"Real-world example";display:block;font-size:11px;font-weight:700;color:var(--exb);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.tip{background:var(--tip);border-left:4px solid var(--tipb)}
+.tip::before{content:"Remember";display:block;font-size:11px;font-weight:700;color:var(--tipb);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.step{display:flex;gap:12px;margin-bottom:10px}
+.n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ac);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.g>div{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--tx2)}.g b{display:block;margin-bottom:2px}
+.fn{display:flex;flex-direction:column;align-items:center;gap:6px;margin:10px 0}
+.fn div{color:#fff;text-align:center;padding:9px 12px;border-radius:10px;font-size:13.5px;font-weight:600}
+.fn small{display:block;font-weight:400;opacity:.92;font-size:12px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:460px}
+th,td{border:1px solid var(--bd);padding:8px 10px;text-align:left;color:var(--tx2);vertical-align:top}
+th{background:var(--acs);color:var(--tx)}
+code{background:var(--acs);color:var(--ac);padding:1px 6px;border-radius:6px;font-size:13px}
+pre{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;overflow-x:auto;font-size:13px;color:var(--tx2);margin:8px 0;white-space:pre-wrap}
+.nav{display:flex;justify-content:space-between;margin-top:8px}
+.nav button{border:1px solid var(--bd);background:var(--card);color:var(--ac);padding:8px 16px;border-radius:10px;font:inherit;font-size:13px;cursor:pointer}
+</style></head><body><div class="wrap">
+<div class="hero"><small>Digital Marketing · Module 1</small><h1>Digital Marketing Fundamentals</h1><p>Clean, easy notes in simple English, with real-world examples, extra tips and projects.</p></div>
+<div class="tabs" id="tabs"></div><div id="secs"></div>
+<div class="nav"><button onclick="go(-1)">← Previous</button><button onclick="go(1)">Next →</button></div>
+</div><script>
+const T=[
+["1. What is DM?",\`<div class="card"><span class="badge">Definition</span><h2>What is Digital Marketing?</h2><p><b>Digital Marketing</b> means promoting a product, service or brand using the internet and digital devices: websites, search engines, social media, email, mobile apps, videos and online ads.</p><div class="ex">You search "best laptop under 50000" on Google, see a review video on YouTube, then get an Instagram ad and an email discount from a store. All of this is digital marketing working together.</div></div><div class="card"><span class="badge">Comparison</span><h2>Traditional vs Digital Marketing</h2><div class="tw"><table><tr><th>Point</th><th>Traditional</th><th>Digital</th></tr><tr><td><b>Examples</b></td><td>TV, newspaper, radio, hoardings, pamphlets</td><td>Google, Instagram, YouTube, email, WhatsApp</td></tr><tr><td><b>Cost</b></td><td>High, big minimum budget</td><td>Flexible, can start with ₹100 a day</td></tr><tr><td><b>Targeting</b></td><td>Wide, everyone sees it</td><td>Precise: age, city, interest, behaviour</td></tr><tr><td><b>Measuring</b></td><td>Hard to know who saw it</td><td>Live data: clicks, views, sales</td></tr><tr><td><b>Interaction</b></td><td>One-way</td><td>Two-way: comments, DMs, chats</td></tr><tr><td><b>Speed to change</b></td><td>Slow, printed ad cannot be edited</td><td>Instant edits and A/B tests</td></tr><tr><td><b>Reach</b></td><td>Local or national</td><td>Global if you want</td></tr></table></div><div class="tip">Traditional marketing is not dead. Big brands use both: a TV ad creates awareness, digital ads and search bring the sale.</div></div><div class="card"><span class="badge">Benefits</span><h2>Why digital marketing matters</h2><div class="g"><div><b>Everyone is online</b>Customers search and shop on phones.</div><div><b>Affordable</b>Small businesses can compete with big ones.</div><div><b>Measurable</b>You see what works and what wastes money.</div><div><b>Personal</b>Right message to the right person at the right time.</div></div></div>\`],
+["2. Ecosystem & Journey",\`<div class="card"><span class="badge">Ecosystem</span><h2>The Digital Marketing ecosystem</h2><p>The ecosystem is the set of channels that work together. Your website is the <b>home</b>, and the other channels bring people to it.</p><div class="g"><div><b>Website</b>Your home base. Shows products, builds trust, collects leads.</div><div><b>SEO</b>Free traffic from Google (Module 3).</div><div><b>Social Media</b>Awareness and community (Module 4).</div><div><b>Paid Ads (PPC)</b>Google and Meta ads for fast results.</div><div><b>Content Marketing</b>Blogs, videos, guides that help people.</div><div><b>Email &amp; WhatsApp</b>Direct talk with your own audience.</div><div><b>Influencer / Affiliate</b>Others promote you for a fee or commission.</div><div><b>Analytics</b>Measures everything (GA4, Search Console).</div></div><div class="tip">Owned media = your website, email list, app. Earned media = reviews, shares, press. Paid media = ads. A smart brand uses all three.</div></div><div class="card"><span class="badge">Customer Journey</span><h2>Customer journey mapping</h2><p>A customer does not buy at first sight. They go through stages. A <b>journey map</b> shows what the customer thinks, does and feels at each stage, and which channel helps.</p><div class="tw"><table><tr><th>Stage</th><th>Customer thinks</th><th>Channels</th><th>Content</th></tr><tr><td><b>1. Awareness</b></td><td>"I have a problem"</td><td>Reels, SEO blogs, YouTube, ads</td><td>Tips, how-to, short videos</td></tr><tr><td><b>2. Consideration</b></td><td>"What are my options?"</td><td>Google search, comparison pages, reviews</td><td>Comparisons, demos, case studies</td></tr><tr><td><b>3. Decision</b></td><td>"Should I buy now?"</td><td>Website, retargeting ads, WhatsApp</td><td>Offers, testimonials, free trial</td></tr><tr><td><b>4. Purchase</b></td><td>"Is it easy to buy?"</td><td>Website checkout</td><td>Simple payment, clear policy</td></tr><tr><td><b>5. Loyalty / Advocacy</b></td><td>"I love it, I will tell friends"</td><td>Email, community, referrals</td><td>Thank-you, rewards, support</td></tr></table></div><div class="ex">Rahul wants to buy running shoes. He watches a Reel (awareness), reads "best running shoes" blogs and reviews (consideration), gets a 10% cart reminder email (decision), buys, then gets a care-tips email and refers his friend (loyalty).</div></div>\`],
+["3. Audience & Persona",\`<div class="card"><span class="badge">Target Audience</span><h2>What is a target audience?</h2><p>The specific group of people most likely to need and buy your product. "Everyone" is not a target audience. The clearer the group, the cheaper and better your marketing.</p><div class="g"><div><b>Demographics</b>Age, gender, income, education, job.</div><div><b>Geographics</b>City, area, country, language.</div><div><b>Psychographics</b>Interests, values, lifestyle, goals.</div><div><b>Behaviour</b>Shopping habits, device, platforms, buying time.</div></div></div><div class="card"><span class="badge">Buyer Persona</span><h2>How to create a buyer persona</h2><p>A persona is a made-up but realistic profile of your ideal customer, built from real research.</p><div class="step"><div class="n">1</div><div><b>Research</b> – talk to customers, read reviews, check social comments, use Google Analytics and Instagram insights, run a survey.</div></div><div class="step"><div class="n">2</div><div><b>Find patterns</b> – what common problems and goals do they share?</div></div><div class="step"><div class="n">3</div><div><b>Write the profile</b> – name, photo, age, job, goals, pain points, platforms, objections.</div></div><div class="step"><div class="n">4</div><div><b>Use it</b> – write content, choose channels and set ad targeting for this person.</div></div><div class="ex"><b>Persona: "Priya, 25, Delhi"</b><br>Job: Junior designer. Goal: Learn digital marketing to switch careers. Pain: Too many random YouTube videos, no clear path. Platforms: Instagram, YouTube, LinkedIn. Objection: "Is it worth the fee?"<br><b>Marketing plan:</b> Free Instagram tips, a job-outcome case study, and EMI options.</div><div class="tip">A business can have 2–3 personas. Review them every 6 months because people change.</div></div>\`],
+["4. Marketing Funnel",\`<div class="card"><span class="badge">Concept</span><h2>What is a marketing funnel?</h2><p>The funnel shows how many people are lost at each step from first seeing you to buying. It is wide at the top (many people) and narrow at the bottom (few buyers).</p><div class="fn"><div style="background:#0b7fc0;width:100%">TOFU: Awareness<small>People discover you</small></div><div style="background:#127fa8;width:80%">MOFU: Interest and Consideration<small>People learn and compare</small></div><div style="background:#12a4a0;width:60%">BOFU: Decision and Action<small>People buy</small></div><div style="background:#4f46e5;width:44%">Retention<small>Repeat and refer</small></div></div></div><div class="card"><span class="badge">Lead Generation</span><h2>Lead generation funnel</h2><p>A <b>lead</b> is a person who shows interest and shares contact details (name, phone, email).</p><div class="step"><div class="n">1</div><div><b>Attract</b> – blogs, Reels, ads bring visitors.</div></div><div class="step"><div class="n">2</div><div><b>Capture</b> – a landing page with a form offers a <b>lead magnet</b> (free PDF, webinar, discount, free trial).</div></div><div class="step"><div class="n">3</div><div><b>Nurture</b> – emails and WhatsApp messages build trust and give value.</div></div><div class="step"><div class="n">4</div><div><b>Qualify</b> – decide who is ready to buy (budget, need, timeline).</div></div></div><div class="card"><span class="badge">Conversion</span><h2>Conversion funnel</h2><p>A <b>conversion</b> is the action you want: a purchase, booking, sign-up or call.</p><div class="tw"><table><tr><th>Step</th><th>Example (online store)</th><th>Typical fix if people drop</th></tr><tr><td>Visit</td><td>1000 visitors</td><td>Better ads, SEO</td></tr><tr><td>Product view</td><td>400 view products</td><td>Clear navigation, fast site</td></tr><tr><td>Add to cart</td><td>80 add to cart</td><td>Better photos, reviews</td></tr><tr><td>Checkout</td><td>40 start checkout</td><td>Fewer form fields, show delivery cost early</td></tr><tr><td>Purchase</td><td>20 buy</td><td>More payment options, trust badges</td></tr></table></div><p style="margin-top:8px"><b>Conversion rate</b> = Buyers ÷ Visitors × 100 = 20 ÷ 1000 × 100 = <b>2%</b>.</p><div class="tip">CRO (Conversion Rate Optimization): improve the page, button, offer and speed, and even a small rise in conversion can double profit without more traffic.</div></div>\`],
+["5. Branding & Online Presence",\`<div class="card"><span class="badge">Branding</span><h2>What is a brand?</h2><p>A brand is not only a logo. It is the <b>feeling and trust</b> people have about you. Strong branding makes people choose you even when you are costlier.</p><div class="g"><div><b>Brand name &amp; logo</b>Easy to read and remember.</div><div><b>Colours &amp; fonts</b>Consistent everywhere.</div><div><b>Voice &amp; tone</b>Friendly, expert, funny, premium?</div><div><b>Promise (USP)</b>What makes you different?</div><div><b>Story &amp; values</b>Why you exist.</div><div><b>Experience</b>How customers feel at every touch.</div></div><div class="ex">Zomato's funny, relatable posts and Tata's trust-focused ads show how voice and values create a clear brand personality, even though both sell very different things.</div></div><div class="card"><span class="badge">Online Presence</span><h2>Online presence architecture</h2><p>Plan all your online places so they look connected and send people to each other.</p><div class="step"><div class="n">1</div><div><b>Website (the hub)</b> – fast, mobile-friendly, clear services, contact, testimonials, blog.</div></div><div class="step"><div class="n">2</div><div><b>Search presence</b> – SEO and Google Business Profile so people can find you.</div></div><div class="step"><div class="n">3</div><div><b>Social profiles</b> – same name, photo, bio and link everywhere.</div></div><div class="step"><div class="n">4</div><div><b>Content hub</b> – blog, YouTube, newsletter.</div></div><div class="step"><div class="n">5</div><div><b>Reputation</b> – reviews on Google, Justdial, Trustpilot; reply to all.</div></div><div class="step"><div class="n">6</div><div><b>Direct channels</b> – email list, WhatsApp Business.</div></div><div class="tip">Checklist: Same brand name everywhere ✓ Links between channels ✓ Contact info visible ✓ Mobile-friendly ✓ Reviews managed ✓ Analytics installed ✓</div></div>\`],
+["6. Strategy & Competitors",\`<div class="card"><span class="badge">Strategy</span><h2>Digital marketing strategy: step by step</h2><div class="step"><div class="n">1</div><div><b>Goals</b> – make them SMART: Specific, Measurable, Achievable, Relevant, Time-bound. E.g. "Get 100 leads in 60 days".</div></div><div class="step"><div class="n">2</div><div><b>Audience &amp; persona</b> – who are we talking to?</div></div><div class="step"><div class="n">3</div><div><b>Competitor and market research</b> – where is the gap?</div></div><div class="step"><div class="n">4</div><div><b>Choose channels</b> – pick the 2–3 best for your audience and budget.</div></div><div class="step"><div class="n">5</div><div><b>Content and offers</b> – what do we say at each funnel stage?</div></div><div class="step"><div class="n">6</div><div><b>Budget and timeline</b> – split between organic work and paid ads.</div></div><div class="step"><div class="n">7</div><div><b>Track, test, improve</b> – check KPIs monthly and adjust.</div></div></div><div class="card"><span class="badge">Competitor Analysis</span><h2>How to analyse competitors</h2><ul><li>List 3–5 <b>direct</b> (same product) and 2 <b>indirect</b> (different product, same need) competitors.</li><li>Check their website, pricing, offers and messaging.</li><li>See which keywords and pages bring them traffic (Semrush, Ahrefs, Ubersuggest).</li><li>Watch their social media: posting rate, best posts, comments, followers.</li><li>See their ads in the <b>Meta Ad Library</b> and Google Ads Transparency Center.</li><li>Read their reviews to find customer complaints you can solve.</li></ul><div class="tw"><table><tr><th>Competitor</th><th>Strength</th><th>Weakness</th><th>Our opportunity</th></tr><tr><td>Brand A</td><td>Strong SEO, many blogs</td><td>Poor Instagram</td><td>Win on Reels</td></tr><tr><td>Brand B</td><td>Low price</td><td>Bad reviews on delivery</td><td>Promise fast, reliable delivery</td></tr></table></div><div class="tip">Use a <b>SWOT</b> analysis: Strengths, Weaknesses (inside your business), Opportunities, Threats (outside). Do not copy competitors. Find what they miss.</div></div>\`],
+["7. KPIs & Goals",\`<div class="card"><span class="badge">KPIs</span><h2>What are KPIs?</h2><p><b>KPI</b> = Key Performance Indicator. A number that tells if you are reaching your goal.</p><div class="tip">Goal: "Get more students." Wrong KPI: page likes. Right KPI: number of enquiries and cost per enquiry.</div></div><div class="card"><span class="badge">Important Metrics</span><h2>KPIs by goal</h2><div class="tw"><table><tr><th>Goal</th><th>KPIs</th></tr><tr><td>Awareness</td><td>Reach, impressions, video views, website visitors, brand searches</td></tr><tr><td>Engagement</td><td>Engagement rate, saves, shares, comments, time on site</td></tr><tr><td>Leads</td><td>Number of leads, <b>CPL</b> (cost per lead), form conversion rate</td></tr><tr><td>Sales</td><td>Conversion rate, <b>CAC</b> (customer acquisition cost), <b>ROAS</b> (return on ad spend), revenue</td></tr><tr><td>Loyalty</td><td>Repeat purchase rate, email open rate, <b>LTV</b> (lifetime value), churn</td></tr></table></div></div><div class="card"><span class="badge">Formulas</span><h2>Simple formulas to remember</h2><pre>CTR  = Clicks ÷ Impressions × 100
+CPC  = Ad spend ÷ Clicks
+CPL  = Ad spend ÷ Leads
+Conversion rate = Conversions ÷ Visitors × 100
+CAC  = Total marketing cost ÷ New customers
+ROAS = Revenue from ads ÷ Ad spend
+ROI  = (Revenue − Cost) ÷ Cost × 100</pre><div class="ex">You spend ₹10,000 on ads. You get 200 leads and 20 customers. Each sale is ₹2,000, so revenue = ₹40,000.<br>CPL = 10,000 ÷ 200 = <b>₹50</b>. CAC = 10,000 ÷ 20 = <b>₹500</b>. ROAS = 40,000 ÷ 10,000 = <b>4</b>. ROI = (40,000 − 10,000) ÷ 10,000 = <b>300%</b>.</div></div><div class="card"><span class="badge">Tracking</span><h2>Tracking tools and campaign goals</h2><ul><li><b>Google Analytics 4 (GA4)</b> – website visitors and conversions. <b>Search Console</b> – SEO data. <b>Meta / Google Ads dashboards</b> – ad data.</li><li><b>UTM links</b> show which campaign gave the click. <b>Looker Studio</b> makes free dashboards.</li><li>Set a clear goal, target number, deadline and owner for every campaign, and review weekly.</li></ul></div>\`],
+["Extras",\`<div class="card"><span class="badge">Glossary</span><h2>Easy glossary</h2><div class="tw"><table><tr><th>Term</th><th>Meaning</th></tr><tr><td>Organic</td><td>Free traffic you earn (SEO, posts)</td></tr><tr><td>Paid</td><td>Traffic you buy with ads</td></tr><tr><td>PPC</td><td>Pay-per-click ads</td></tr><tr><td>CTA</td><td>Call to action: "Buy now", "Call us"</td></tr><tr><td>Landing page</td><td>A page made for one goal, like a sign-up</td></tr><tr><td>Lead magnet</td><td>Free gift in exchange for contact details</td></tr><tr><td>Retargeting</td><td>Showing ads to people who visited you before</td></tr><tr><td>A/B test</td><td>Compare two versions to see which wins</td></tr><tr><td>Bounce rate</td><td>Visitors who leave without doing anything</td></tr><tr><td>USP</td><td>Unique selling point: why choose you</td></tr></table></div></div><div class="card"><span class="badge">Careers</span><h2>Career paths in digital marketing</h2><div class="g"><div><b>SEO Specialist</b>Ranks websites on Google.</div><div><b>Social Media Manager</b>Plans and runs social channels.</div><div><b>Performance Marketer</b>Runs Google and Meta ads.</div><div><b>Content Writer / Strategist</b>Blogs, scripts, copy.</div><div><b>Email &amp; Automation</b>Funnels, CRM and WhatsApp flows.</div><div><b>Freelancer / Agency owner</b>Serve many clients.</div></div><div class="tip">Best starting tools: Google Analytics, Search Console, Canva, Meta Business Suite, Google Ads (free certifications on Google Skillshop and HubSpot Academy).</div></div><div class="card"><span class="badge">Common Mistakes</span><h2>Mistakes beginners make</h2><ul><li>Starting without a clear goal or target audience.</li><li>Being on every platform but good on none.</li><li>Only looking at likes and followers, not leads and sales.</li><li>Ignoring the website, so the funnel leaks.</li><li>Expecting results in one week.</li></ul></div>\`],
+["Projects",\`<div class="card"><span class="badge">Project 1</span><h2>Traditional vs Digital study</h2><ul><li>Pick a brand (e.g. Amul, Mamaearth). Find 3 traditional and 5 digital marketing activities it does.</li><li>Make a comparison table and write which works better and why.</li></ul></div><div class="card"><span class="badge">Project 2</span><h2>Customer journey map</h2><ul><li>Choose a product (phone, course, café). Create the 5-stage journey with thoughts, channels and content.</li><li>Mark where customers may drop off and how you will fix it.</li></ul></div><div class="card"><span class="badge">Project 3</span><h2>Two buyer personas</h2><ul><li>Do a Google Form survey with at least 15 people.</li><li>Create 2 personas with photo, goals, pain points, platforms and objections.</li></ul></div><div class="card"><span class="badge">Project 4</span><h2>Funnel and landing page</h2><ul><li>Design a lead funnel on paper: ad → landing page → lead magnet → email series.</li><li>Build the landing page in Canva or WordPress and write a 3-email nurture sequence.</li></ul></div><div class="card"><span class="badge">Project 5</span><h2>Brand and online presence kit</h2><ul><li>Create a name, logo, colours, tagline and brand voice.</li><li>Set up a profile on 2 platforms with matching bios and a simple one-page site.</li></ul></div><div class="card"><span class="badge">Project 6</span><h2>Competitor analysis and KPI plan</h2><ul><li>Analyse 3 competitors with the table and a SWOT.</li><li>Set 3 SMART goals with KPIs and a sheet to track them for 30 days.</li></ul></div><div class="card"><span class="badge">Capstone</span><h2>Complete Digital Marketing Plan</h2><p>Combine everything into one document: goals, personas, journey map, funnel, branding, competitor analysis, channel plan, budget and KPI dashboard for one business. This becomes a strong portfolio piece.</p></div>\`]
+];
+let cur=0;const tb=document.getElementById('tabs'),sc=document.getElementById('secs');
+T.forEach((t,i)=>{const b=document.createElement('button');b.className='tab';b.textContent=t[0];b.onclick=()=>show(i);tb.appendChild(b);const d=document.createElement('div');d.className='sec';d.innerHTML=t[1];sc.appendChild(d)});
+function show(i){cur=i;[...tb.children].forEach((b,k)=>b.classList.toggle('on',k===i));[...sc.children].forEach((d,k)=>d.classList.toggle('on',k===i));tb.children[i].scrollIntoView({inline:'center',block:'nearest'});window.scrollTo({top:0,behavior:'smooth'})}
+function go(n){show(Math.min(T.length-1,Math.max(0,cur+n)))}
+show(0);
+<\/script></body></html>`
+                    },
+                    {
+                        id: "dm-2",
+                        title: "Module 2: Website & Landing Page Fundamentals",
+                        fileName: "Website & Landing Page Fundamentals Module 2 Study Guide.html",
+                        meta: "Interactive Guide • 9 Tabs & Projects",
+                        htmlDoc: `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Module 2: Website &amp; Landing Page Fundamentals Study Guide</title>
+<style>
+:root{--bg:#f3f8f5;--card:#fff;--tx:#162019;--tx2:#475a4f;--tx3:#80948a;--bd:#dde9e2;--ac:#0f8a5f;--acs:#e5f6ee;--ex:#eef3ff;--exb:#3b4fd6;--tip:#fff6e5;--tipb:#8a5200}
+:root[data-theme="dark"]{--bg:#0e1612;--card:#17221c;--tx:#eaf5ef;--tx2:#aec4b8;--tx3:#80948a;--bd:#29392f;--ac:#4fd9a2;--acs:#16352a;--ex:#1a2140;--exb:#9db0ff;--tip:#352a12;--tipb:#ffc56b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+.hero{background:linear-gradient(135deg,#0f8a5f,#0e9aa7 55%,#3b4fd6);color:#fff;border-radius:20px;padding:26px 24px;margin-bottom:18px}
+.hero small{opacity:.9;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.hero h1{margin:6px 0;font-size:26px;line-height:1.25}
+.hero p{margin:0;opacity:.95;font-size:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;position:sticky;top:0;background:var(--bg);z-index:5}
+.tab{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx2);padding:8px 14px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.tab.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+:root[data-theme="dark"] .tab.on,:root[data-theme="dark"] .n{color:#0e1612}
+.sec{display:none}.sec.on{display:block}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--acs);color:var(--ac);margin-bottom:8px}
+h2{font-size:17px;margin:0 0 8px}p{margin:0 0 8px;color:var(--tx2)}b{color:var(--tx)}
+ul{margin:6px 0 8px;padding-left:20px;color:var(--tx2)}li{margin-bottom:4px}
+.ex,.tip{border-radius:12px;padding:11px 14px;font-size:14px;margin-top:10px;color:var(--tx2)}
+.ex{background:var(--ex);border-left:4px solid var(--exb)}
+.ex::before{content:"Real-world example";display:block;font-size:11px;font-weight:700;color:var(--exb);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.tip{background:var(--tip);border-left:4px solid var(--tipb)}
+.tip::before{content:"Remember";display:block;font-size:11px;font-weight:700;color:var(--tipb);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.step{display:flex;gap:12px;margin-bottom:10px}
+.n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ac);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.g>div{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--tx2)}.g b{display:block;margin-bottom:2px}
+.wf{border:2px dashed var(--bd);border-radius:12px;padding:10px;margin:10px 0;display:flex;flex-direction:column;gap:6px}
+.wf div{background:var(--acs);color:var(--tx);border-radius:8px;padding:7px 10px;font-size:13px;text-align:center}
+.wf .cta{background:var(--ac);color:#fff;font-weight:700}
+:root[data-theme="dark"] .wf .cta{color:#0e1612}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:460px}
+th,td{border:1px solid var(--bd);padding:8px 10px;text-align:left;color:var(--tx2);vertical-align:top}
+th{background:var(--acs);color:var(--tx)}
+code{background:var(--acs);color:var(--ac);padding:1px 6px;border-radius:6px;font-size:13px}
+pre{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;overflow-x:auto;font-size:13px;color:var(--tx2);margin:8px 0;white-space:pre-wrap}
+.nav{display:flex;justify-content:space-between;margin-top:8px}
+.nav button{border:1px solid var(--bd);background:var(--card);color:var(--ac);padding:8px 16px;border-radius:10px;font:inherit;font-size:13px;cursor:pointer}
+</style></head><body><div class="wrap">
+<div class="hero"><small>Digital Marketing · Module 2</small><h1>Website &amp; Landing Page Fundamentals</h1><p>Clean notes in simple English, with real-world examples, AI prompts and hands-on projects.</p></div>
+<div class="tabs" id="tabs"></div><div id="secs"></div>
+<div class="nav"><button onclick="go(-1)">← Previous</button><button onclick="go(1)">Next →</button></div>
+</div><script>
+const T=[
+["1. Website Basics",\`<div class="card"><span class="badge">Big Picture</span><h2>What is a website and how does it work?</h2><p>A website is a set of web pages stored on a computer (server) that anyone can open with an address. Think of it like a <b>shop</b>:</p><div class="g"><div><b>Domain = Address</b>The name people type, like <code>example.com</code>.</div><div><b>Hosting = Land and building</b>The server where your files live 24/7.</div><div><b>Website files = Shop inside</b>Pages, images, text, products.</div></div><div class="ex">You type <code>amazon.in</code> in the browser → the browser asks DNS for the server's address → the server sends the page → you see it in less than 2 seconds.</div></div><div class="card"><span class="badge">Domain</span><h2>Domain name</h2><ul><li>Parts: <code>www</code> (subdomain) + <code>example</code> (name) + <code>.com</code> (extension / TLD).</li><li>Buy from GoDaddy, Namecheap, Hostinger, BigRock or Google-partner registrars (about ₹500–1,200 a year for .com).</li><li><b>Good domain:</b> short, easy to spell, brand-like, no numbers or hyphens. Use .com or .in for India.</li><li><b>DNS</b> connects your domain to your hosting. Changes may take up to 24 hours.</li></ul></div><div class="card"><span class="badge">Hosting</span><h2>Hosting types</h2><div class="tw"><table><tr><th>Type</th><th>Meaning</th><th>Best for</th></tr><tr><td>Shared</td><td>Many sites share one server. Cheap.</td><td>Beginners, small sites</td></tr><tr><td>VPS / Cloud</td><td>Your own share of a bigger server. Faster.</td><td>Growing businesses</td></tr><tr><td>Dedicated</td><td>A whole server for you. Costly.</td><td>Very big sites</td></tr><tr><td>Managed WordPress</td><td>Host handles updates and security.</td><td>WordPress users</td></tr></table></div><div class="tip">Check for: speed (SSD, LiteSpeed), uptime of 99.9%, free SSL (HTTPS), backups, Indian or nearby servers and good support.</div></div><div class="card"><span class="badge">Site Structure</span><h2>Site structure</h2><p>Plan pages like a tree. Visitors should reach any page within <b>3 clicks</b>.</p><pre>Home\n├─ About\n├─ Services\n│   ├─ SEO\n│   └─ Social Media\n├─ Blog\n│   └─ Posts\n├─ Contact\n└─ Landing pages (for ads)</pre><ul><li>Main menu: 5–7 items. Footer: policies, contact, social links.</li><li>Use clean URLs, internal links and a mobile-first design.</li><li>Must-have pages: Home, About, Services/Products, Contact, Privacy Policy.</li></ul></div>\`],
+["2. Landing Pages",\`<div class="card"><span class="badge">Definition</span><h2>Landing page vs normal website page</h2><p>A <b>landing page</b> is a single page made for <b>one goal</b>, such as a form fill, a purchase or a booking. People arrive there from an ad, email or social post.</p><div class="tw"><table><tr><th>Point</th><th>Normal page / homepage</th><th>Landing page</th></tr><tr><td>Goal</td><td>Many (explore, read, buy)</td><td><b>One</b> single action</td></tr><tr><td>Menu / links</td><td>Full navigation</td><td>Little or none, to avoid distraction</td></tr><tr><td>Conversion rate</td><td>Lower</td><td>Higher (often 2–5x)</td></tr></table></div><div class="ex">A coaching institute runs a Facebook ad "Free Digital Marketing Demo Class". The ad opens a page with only the demo details and a registration form, not the whole website. More visitors sign up.</div></div><div class="card"><span class="badge">Layout</span><h2>Conversion-focused layout (top to bottom)</h2><div class="wf"><div>1. Hero: Headline + sub-headline + image/video</div><div class="cta">CTA button (above the fold)</div><div>2. Problem and benefits (3 key points)</div><div>3. How it works (3 steps)</div><div>4. Social proof: testimonials, logos, ratings</div><div>5. Offer details, pricing, bonus</div><div>6. FAQ (removes doubts)</div><div class="cta">Final CTA + form</div></div><div class="step"><div class="n">1</div><div><b>One goal, one CTA</b> – repeat the same button 2–3 times.</div></div><div class="step"><div class="n">2</div><div><b>Message match</b> – the page headline must match the ad that brought the visitor.</div></div><div class="step"><div class="n">3</div><div><b>Clear headline</b> – say the benefit in under 10 words.</div></div><div class="step"><div class="n">4</div><div><b>Fast and mobile-friendly</b> – most visitors come from phones. Load in under 3 seconds.</div></div><div class="step"><div class="n">5</div><div><b>Trust</b> – reviews, numbers, guarantees, secure badges.</div></div><div class="tip">"Above the fold" means what the visitor sees without scrolling. Headline, benefit and the CTA must be there.</div></div>\`],
+["3. Forms & CTA",\`<div class="card"><span class="badge">Lead Forms</span><h2>Lead generation forms</h2><p>A form collects contact details in exchange for something useful (a lead magnet: free guide, demo, quote, discount).</p><ul><li><b>Fewer fields = more leads.</b> Start with Name, Phone or Email. Add more only if needed.</li><li>Use clear labels and a single column on mobile.</li><li>Button text should say the benefit: "Get my free guide", not "Submit".</li><li>Add a privacy line: "We never spam" and show a thank-you page after submit.</li><li>Use OTP or WhatsApp confirmation to reduce fake numbers.</li></ul><div class="tw"><table><tr><th>Form length</th><th>Result</th></tr><tr><td>3 fields</td><td>More leads, lower quality</td></tr><tr><td>6+ fields</td><td>Fewer leads, higher quality</td></tr></table></div><div class="tip">Tools: Google Forms, Typeform, Tally, Contact Form 7 / WPForms (WordPress), Meta Lead Ads.</div></div><div class="card"><span class="badge">CTA</span><h2>Call-to-Action (CTA) psychology</h2><div class="g"><div><b>Clarity</b>Tell people exactly what happens next.</div><div><b>Value</b>Show what they get: "Get free audit".</div><div><b>Urgency</b>"Only 20 seats left", "Offer ends tonight".</div><div><b>Scarcity</b>Limited stock or time makes people act.</div><div><b>Social proof</b>"Join 5,000+ students".</div><div><b>Low risk</b>"Free", "No card needed", "Cancel anytime".</div><div><b>First person</b>"Get <i>my</i> plan" often converts better than "Get <i>your</i> plan".</div><div><b>Design</b>Contrasting colour, big button, white space around it.</div></div><div class="tw" style="margin-top:10px"><table><tr><th>Weak CTA</th><th>Strong CTA</th></tr><tr><td>Submit</td><td>Get My Free SEO Audit</td></tr><tr><td>Click here</td><td>Book My Free Demo Class</td></tr><tr><td>Learn more</td><td>See Plans &amp; Pricing</td></tr></table></div><div class="tip">Use urgency honestly. Fake timers hurt trust. Test button colour, text and position with A/B testing.</div></div>\`],
+["4. SEO & CRO Basics",\`<div class="card"><span class="badge">Basic SEO</span><h2>Basic website SEO checklist</h2><ul><li><b>Keyword:</b> one main keyword per page (see Module 3).</li><li><b>Title tag</b> (50–60 chars) and <b>meta description</b> (150–160 chars) for each page.</li><li>One <b>H1</b>, then H2/H3 for sections. Short, clean <b>URLs</b>.</li><li><b>Image alt text</b> and compressed images (WebP).</li><li><b>Mobile-friendly</b>, <b>HTTPS</b> and fast loading (test in PageSpeed Insights).</li><li><b>Internal links</b> between pages, a sitemap and a robots.txt.</li><li>Register the site in Google Search Console.</li></ul><div class="tip">On WordPress, the Rank Math plugin handles most of this.</div></div><div class="card"><span class="badge">CRO</span><h2>Conversion Rate Optimization (CRO)</h2><p>CRO means improving your page so a higher % of visitors take action, without needing more traffic.</p><p><b>Conversion rate</b> = Conversions ÷ Visitors × 100. If 50 of 2,000 visitors fill the form, the rate is 2.5%.</p><div class="step"><div class="n">1</div><div><b>Find the leaks</b> – check GA4 to see where users leave.</div></div><div class="step"><div class="n">2</div><div><b>Understand why</b> – use heatmaps and recordings (Microsoft Clarity is free), and ask users.</div></div><div class="step"><div class="n">3</div><div><b>Make a hypothesis</b> – "A shorter form will give more leads".</div></div><div class="step"><div class="n">4</div><div><b>A/B test</b> – show version A and B to different visitors and keep the winner.</div></div><div class="ex">An online tutor moved the "Book Free Trial" button above the fold and cut the form from 6 fields to 3. Sign-ups went from 2% to 4.5% with the same ad budget.</div></div>\`],
+["5. GA4 & Search Console",\`<div class="card"><span class="badge">Difference</span><h2>Two free Google tools</h2><div class="tw"><table><tr><th>Tool</th><th>Tells you</th><th>Example question</th></tr><tr><td><b>Google Search Console (GSC)</b></td><td>How your site performs in Google Search, <b>before</b> the click</td><td>Which keywords show my site? Is my page indexed?</td></tr><tr><td><b>Google Analytics 4 (GA4)</b></td><td>What visitors do on your site, <b>after</b> the click</td><td>How many visitors came? Which page gets leads?</td></tr></table></div></div><div class="card"><span class="badge">Setup</span><h2>Setting up GA4</h2><div class="step"><div class="n">1</div><div>Go to analytics.google.com and create an <b>Account</b>, then a <b>Property</b>.</div></div><div class="step"><div class="n">2</div><div>Create a <b>Web data stream</b> with your website URL. Copy the <b>Measurement ID</b> (G-XXXXXXX).</div></div><div class="step"><div class="n">3</div><div>Install it via WordPress Site Kit, Rank Math, header tag, or <b>Google Tag Manager</b>.</div></div><div class="step"><div class="n">4</div><div>Check <b>Reports → Realtime</b> to confirm tracking works.</div></div><div class="step"><div class="n">5</div><div>Mark important actions as <b>Key events (conversions)</b>.</div></div></div><div class="card"><span class="badge">Setup</span><h2>Setting up Search Console</h2><div class="step"><div class="n">1</div><div>Open search.google.com/search-console and click <b>Add property</b>.</div></div><div class="step"><div class="n">2</div><div>Choose <b>Domain</b> (DNS record) or <b>URL prefix</b> (HTML tag or GA4 verification).</div></div><div class="step"><div class="n">3</div><div>Verify ownership, then submit your <b>sitemap</b> (<code>/sitemap_index.xml</code>).</div></div><div class="step"><div class="n">4</div><div>Use <b>URL Inspection</b> to request indexing and check <b>Performance</b> for clicks &amp; impressions.</div></div><div class="tip">Link GA4 and Search Console together so SEO data is visible in one place.</div></div>\`],
+["6. AI Content",\`<div class="card"><span class="badge">AI Content</span><h2>AI-assisted website content generation</h2><p>AI tools (Claude, ChatGPT, Gemini) can quickly draft headlines, page copy, FAQs, blog outlines and meta tags. <b>AI gives a first draft. You give the final quality.</b></p><div class="step"><div class="n">1</div><div><b>Give context</b> – business, audience, offer, tone, keywords.</div></div><div class="step"><div class="n">2</div><div><b>Ask for a clear output</b> – format, word count, sections.</div></div><div class="step"><div class="n">3</div><div><b>Edit</b> – add real facts, numbers, local details and your own voice.</div></div><div class="step"><div class="n">4</div><div><b>Fact-check and humanize</b> – remove generic or wrong claims.</div></div><div class="step"><div class="n">5</div><div><b>SEO check</b> – keyword, headings, meta, internal links.</div></div></div><div class="card"><span class="badge">Prompt Formula</span><h2>A good prompt has 5 parts</h2><p><b>Role + Task + Context + Format + Tone/Rules</b></p><pre>You are a conversion copywriter.\nWrite a homepage for "FreshCrumb Bakery", a home bakery in\nSouth Delhi selling eggless custom cakes.\nAudience: working professionals aged 25-40 ordering birthday cakes.\nInclude: hero headline (max 10 words), 3 benefits, how it works\n(3 steps), 3 FAQs, CTA text.\nTone: warm and friendly. Simple English. No fake claims.</pre><div class="tip">Never paste private customer data and always review before publishing.</div></div>\`],
+["7. Sections, Copy & Wireframes",\`<div class="card"><span class="badge">Sections</span><h2>Creating website sections</h2><div class="tw"><table><tr><th>Section</th><th>Purpose</th><th>Tip</th></tr><tr><td>Header / Menu</td><td>Navigation, logo, CTA button</td><td>Keep it simple, sticky on mobile</td></tr><tr><td>Hero</td><td>Say what you do and for whom</td><td>Headline + image + CTA</td></tr><tr><td>Services / Features</td><td>Show what you offer</td><td>3–6 cards with icons</td></tr><tr><td>About / Story</td><td>Build trust</td><td>Real photos, short story</td></tr><tr><td>Testimonials</td><td>Social proof</td><td>Name, photo, result</td></tr><tr><td>Pricing / Offer</td><td>Make buying easy</td><td>Highlight the best plan</td></tr><tr><td>FAQ</td><td>Remove doubts</td><td>Use real questions</td></tr><tr><td>Contact / Footer</td><td>Enable action</td><td>Phone, WhatsApp, map, policies</td></tr></table></div></div><div class="card"><span class="badge">Landing Page Copy</span><h2>Writing landing page copy</h2><div class="g"><div><b>PAS</b>Problem → Agitate (make it felt) → Solution.</div><div><b>AIDA</b>Attention → Interest → Desire → Action.</div></div><pre>Headline:  Get 10 New Dental Patients a Month from Google\nSub:       Local SEO for clinics. Free audit in 24 hours.\nProblem:   Patients nearby can't find your clinic online.\nBenefit:   Appear in Google Maps, get more calls.\nProof:     "We got 38 calls in 2 months" - Dr. Mehta\nCTA:       Get My Free Audit</pre></div><div class="card"><span class="badge">Wireframes</span><h2>AI design wireframes</h2><div class="wf" style="max-width:300px"><div>Logo · Menu</div><div style="padding:22px 10px">Hero image / headline</div><div class="cta">CTA</div><div>Benefit 1 · Benefit 2 · Benefit 3</div><div>Testimonial</div><div>Form</div></div><ul><li>Tools: <b>Figma</b>, <b>Uizard</b>, <b>Visily</b>, <b>Relume</b>, Canva, or Claude.</li></ul></div>\`],
+["8. AI HTML/CSS & Builders",\`<div class="card"><span class="badge">HTML/CSS Basics</span><h2>Basic building blocks</h2><div class="g"><div><b>HTML</b>The structure: headings, text, images, buttons.</div><div><b>CSS</b>The style: colours, fonts, spacing, layout.</div><div><b>JavaScript</b>The behaviour: menus, sliders, form checks.</div></div><pre>&lt;section class="hero"&gt;\n  &lt;h1&gt;Learn Yoga at Home&lt;/h1&gt;\n  &lt;p&gt;Free 7-day trial. No equipment needed.&lt;/p&gt;\n  &lt;a class="btn" href="#form"&gt;Start My Free Trial&lt;/a&gt;\n&lt;/section&gt;\n\n.hero { padding: 60px 20px; text-align: center; background: #e9f7f1; }\n.btn  { background: #0f8a5f; color: #fff; padding: 14px 28px; border-radius: 8px; }</pre></div><div class="card"><span class="badge">AI Builders</span><h2>AI website builders</h2><div class="tw"><table><tr><th>Tool</th><th>Good for</th><th>Note</th></tr><tr><td>Wix ADI / Studio, Hostinger AI Builder</td><td>Quick business sites</td><td>Easy, but less flexible</td></tr><tr><td>Framer AI, Webflow</td><td>Designer-quality landing pages</td><td>Slight learning curve</td></tr><tr><td>WordPress + Elementor AI</td><td>SEO-friendly full sites</td><td>Most control, needs setup</td></tr><tr><td>Durable, 10Web, Squarespace AI</td><td>Instant first draft</td><td>Always edit content</td></tr><tr><td>Lovable, Bolt, v0, Claude</td><td>Custom pages and apps from prompts</td><td>Great for prototypes</td></tr><tr><td>Carrd, Unbounce, Leadpages</td><td>Simple landing pages</td><td>Includes templates and forms</td></tr></table></div></div>\`],
+["Projects",\`<div class="card"><span class="badge">Project 1</span><h2>Website structure and setup</h2><ul><li>Pick a business idea, choose a domain, draw a sitemap (5–8 pages), compare 3 hosting plans, install WordPress + SSL.</li></ul></div><div class="card"><span class="badge">Project 2</span><h2>Landing page for one offer</h2><ul><li>Build a landing page with hero, benefits, proof, FAQ, CTA and a 3-field lead form connected to Google Sheets.</li></ul></div><div class="card"><span class="badge">Project 3</span><h2>CTA A/B test</h2><ul><li>Create two versions with different headlines or button text and compare conversion rates.</li></ul></div><div class="card"><span class="badge">Project 4</span><h2>SEO + analytics setup</h2><ul><li>Add titles, meta, alt text, sitemap, GA4 and Search Console. Mark a form submit as a key event.</li></ul></div><div class="card"><span class="badge">Project 5</span><h2>AI content pack</h2><ul><li>Use AI to write homepage copy, 5 headlines, 5 FAQs and meta tags. Edit them by hand.</li></ul></div><div class="card"><span class="badge">Project 6</span><h2>Wireframe to AI-built page</h2><ul><li>Create a wireframe, generate the page with an AI tool/builder, and fix mobile issues.</li></ul></div><div class="card"><span class="badge">Capstone</span><h2>Complete lead-generation website</h2><p>Make a small site plus one landing page with forms, tracking and a one-page report of results after 2 weeks.</p></div>\`]
+];
+let cur=0;const tb=document.getElementById('tabs'),sc=document.getElementById('secs');
+T.forEach((t,i)=>{const b=document.createElement('button');b.className='tab';b.textContent=t[0];b.onclick=()=>show(i);tb.appendChild(b);const d=document.createElement('div');d.className='sec';d.innerHTML=t[1];sc.appendChild(d)});
+function show(i){cur=i;[...tb.children].forEach((b,k)=>b.classList.toggle('on',k===i));[...sc.children].forEach((d,k)=>d.classList.toggle('on',k===i));tb.children[i].scrollIntoView({inline:'center',block:'nearest'});window.scrollTo({top:0,behavior:'smooth'})}
+function go(n){show(Math.min(T.length-1,Math.max(0,cur+n)))}
+show(0);
+<\/script></body></html>`
+                    },
+                    {
+                        id: "dm-3",
+                        title: "Module 3: Search Engine Optimization (SEO)",
+                        fileName: "SEO Module 3 Study Guide.html",
+                        meta: "Interactive Guide • 10 Tabs & Projects",
+                        htmlDoc: `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Module 3: SEO Study Guide</title>
+<style>
+:root{--bg:#f5f6fb;--card:#fff;--tx:#1b1d2a;--tx2:#4a4f66;--tx3:#8087a0;--bd:#e3e6f0;--ac:#4f46e5;--acs:#eef0ff;--ex:#ecfaf3;--exb:#0f6b46;--tip:#fff6e5;--tipb:#8a5200}
+:root[data-theme="dark"]{--bg:#14151f;--card:#1e2030;--tx:#eef0fa;--tx2:#b4b9d0;--tx3:#8087a0;--bd:#2f3248;--ac:#8b86ff;--acs:#292b4d;--ex:#12302a;--exb:#5fdba5;--tip:#352a12;--tipb:#ffc56b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+.hero{background:linear-gradient(135deg,#4f46e5,#7c3aed 60%,#db2777);color:#fff;border-radius:20px;padding:26px 24px;margin-bottom:18px}
+.hero small{opacity:.85;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.hero h1{margin:6px 0 6px;font-size:26px;line-height:1.25}
+.hero p{margin:0;opacity:.92;font-size:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;position:sticky;top:0;background:var(--bg);z-index:5}
+.tab{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx2);padding:8px 14px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.tab.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+.sec{display:none}.sec.on{display:block}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--acs);color:var(--ac);margin-bottom:8px}
+h2{font-size:17px;margin:0 0 8px}p{margin:0 0 8px;color:var(--tx2)}b,strong{color:var(--tx)}
+ul{margin:6px 0 8px;padding-left:20px;color:var(--tx2)}li{margin-bottom:4px}
+.ex,.tip{border-radius:12px;padding:11px 14px;font-size:14px;margin-top:10px}
+.ex{background:var(--ex);color:var(--tx2);border-left:4px solid var(--exb)}
+.ex::before{content:"Real-world example";display:block;font-size:11px;font-weight:700;color:var(--exb);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.tip{background:var(--tip);color:var(--tx2);border-left:4px solid var(--tipb)}
+.tip::before{content:"Remember";display:block;font-size:11px;font-weight:700;color:var(--tipb);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.step{display:flex;gap:12px;margin-bottom:10px}
+.n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ac);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.g>div{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--tx2)}.g b{display:block;margin-bottom:2px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:480px}
+th,td{border:1px solid var(--bd);padding:8px 10px;text-align:left;color:var(--tx2);vertical-align:top}
+th{background:var(--acs);color:var(--tx)}
+code{background:var(--acs);color:var(--ac);padding:1px 6px;border-radius:6px;font-size:13px}
+pre{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;overflow-x:auto;font-size:13px;color:var(--tx2);margin:8px 0}
+.nav{display:flex;justify-content:space-between;margin-top:8px}
+.nav button{border:1px solid var(--bd);background:var(--card);color:var(--ac);padding:8px 16px;border-radius:10px;font:inherit;font-size:13px;cursor:pointer}
+</style></head><body><div class="wrap">
+<div class="hero"><small>Digital Marketing · Module 3</small><h1>Search Engine Optimization (SEO)</h1><p>Complete notes in simple English, with real-world examples and hands-on projects.</p></div>
+<div class="tabs" id="tabs"></div><div id="secs"></div>
+<div class="nav"><button onclick="go(-1)">← Previous</button><button onclick="go(1)">Next →</button></div>
+</div><script>
+const T=[
+["1. How Search Works",\`<div class="card"><span class="badge">Basics</span><h2>What is SEO?</h2><p><b>SEO</b> means making your website easy for Google to find, understand and show to the right people, so you get free (organic) visitors.</p><div class="ex">You search "best biryani in Delhi". The restaurants at the top get most of the clicks without paying for an ad.</div></div><div class="card"><span class="badge">Mechanics</span><h2>How a search engine works (3 steps)</h2><div class="step"><div class="n">1</div><div><b>Crawling</b> – Googlebot travels from link to link and discovers pages.</div></div><div class="step"><div class="n">2</div><div><b>Indexing</b> – Google reads the page and stores it in its index.</div></div><div class="step"><div class="n">3</div><div><b>Ranking</b> – Google picks the best pages and orders them in milliseconds.</div></div></div><div class="card"><span class="badge">Ranking Factors</span><h2>What decides who ranks first?</h2><div class="g"><div><b>Content quality</b>Helpful, complete, original answers.</div><div><b>Relevance</b>Page matches the words and meaning of the search.</div><div><b>Backlinks</b>Other trusted sites link to you.</div><div><b>User experience</b>Fast, mobile-friendly, HTTPS.</div><div><b>E-E-A-T</b>Experience, Expertise, Authority, Trust.</div><div><b>Context</b>Location, device and search history.</div></div></div>\`],
+["2. Keyword Research",\`<div class="card"><span class="badge">Core Idea</span><h2>What is a keyword?</h2><p>A keyword is the word or phrase people type into Google.</p><div class="tw" style="margin-top:12px"><table><tr><th>Type</th><th>Example</th><th>Volume / Difficulty</th></tr><tr><td>Short-tail (head)</td><td>shoes</td><td>Huge volume, very hard</td></tr><tr><td>Mid-tail</td><td>running shoes for men</td><td>Medium</td></tr><tr><td>Long-tail</td><td>best running shoes for flat feet India</td><td>Low volume, easy, high conversion</td></tr></table></div><div class="tip">New website? Start with long-tail keywords.</div></div><div class="card"><span class="badge">Process</span><h2>How to do keyword research</h2><div class="step"><div class="n">1</div><div>Brainstorm seed words.</div></div><div class="step"><div class="n">2</div><div>Expand with Google Keyword Planner, Ubersuggest, Ahrefs, Semrush, Google Trends.</div></div><div class="step"><div class="n">3</div><div>Check competitors.</div></div><div class="step"><div class="n">4</div><div>Filter by volume, difficulty and business relevance.</div></div><div class="step"><div class="n">5</div><div>Save in a sheet with intent and target page.</div></div></div>\`],
+["3. Search Intent",\`<div class="card"><span class="badge">4 Types</span><h2>The four search intents</h2><div class="tw"><table><tr><th>Intent</th><th>User wants to...</th><th>Example searches</th><th>Best content</th></tr><tr><td><b>Informational</b></td><td>Learn something</td><td>what is SIP, how to tie a tie</td><td>Blog, guide, video</td></tr><tr><td><b>Navigational</b></td><td>Reach a known site</td><td>Amazon login, HDFC netbanking</td><td>Brand / login page</td></tr><tr><td><b>Commercial</b></td><td>Compare before buying</td><td>best phones under 20000, Zoho vs Tally</td><td>Reviews, comparisons</td></tr><tr><td><b>Transactional</b></td><td>Buy or act now</td><td>buy iPhone 15 online, book dentist Delhi</td><td>Product or booking page</td></tr></table></div></div>\`],
+["4. Keyword Mapping",\`<div class="card"><span class="badge">Planning</span><h2>Keyword mapping &amp; cannibalization</h2><p>Give each page its own main keyword to avoid <b>keyword cannibalization</b>.</p><div class="tw"><table><tr><th>Page</th><th>Main keyword</th><th>Intent</th></tr><tr><td>/running-shoes</td><td>running shoes for men</td><td>Transactional</td></tr><tr><td>/blog/choose-running-shoes</td><td>how to choose running shoes</td><td>Informational</td></tr><tr><td>/blog/nike-vs-adidas</td><td>nike vs adidas running shoes</td><td>Commercial</td></tr></table></div><div class="tip">One page = one main keyword. One topic = one pillar + many linked cluster pages.</div></div>\`],
+["5. On-Page SEO",\`<div class="card"><span class="badge">Title Tag</span><h2>Title tag (50–60 chars)</h2><pre>&lt;title&gt;Best Running Shoes for Men 2026 | RunFast India&lt;/title&gt;</pre></div><div class="card"><span class="badge">Meta Description</span><h2>Meta description (150–160 chars)</h2><pre>&lt;meta name="description" content="Compare 25 top running shoes for men. Free delivery &amp; 30-day returns."&gt;</pre></div><div class="card"><span class="badge">Headings &amp; URL</span><h2>Headings (H1–H6) and clean URLs</h2><pre>Good: example.com/running-shoes-men\nBad:  example.com/p?id=8472&amp;cat=3</pre><ul><li>One H1 per page, then H2/H3.</li><li>Add descriptive image alt text and internal links.</li></ul></div>\`],
+["6. Technical SEO",\`<div class="card"><span class="badge">Robots.txt</span><h2>robots.txt</h2><pre>User-agent: *\nDisallow: /admin/\nDisallow: /cart/\nSitemap: https://example.com/sitemap.xml</pre><div class="tip">Danger: <code>Disallow: /</code> blocks your whole site.</div></div><div class="card"><span class="badge">Canonical</span><h2>Canonical tags</h2><pre>&lt;link rel="canonical" href="https://example.com/running-shoes"&gt;</pre></div><div class="card"><span class="badge">Checklist</span><h2>Other technical checks</h2><ul><li>Submit XML sitemap in Google Search Console.</li><li>Fix Core Web Vitals, HTTPS, 404 errors and 301 redirects.</li><li>Add Schema markup for rich results.</li></ul></div>\`],
+["7. Off-Page SEO",\`<div class="card"><span class="badge">Backlinks</span><h2>Ethical link-building methods</h2><ul><li>Create link-worthy content (original data, tools, ultimate guides).</li><li>Guest posting, broken link building, digital PR, unlinked mentions.</li></ul><pre>Subject: Quick idea for your "Best Running Tips" article\nHi Riya, I loved your article. I noticed the link to X is broken.\nWe have a fresh guide on the same topic that may help your readers.\nThanks, Aman</pre><div class="tip">Never buy links in bulk.</div></div>\`],
+["8. Local SEO & GBP",\`<div class="card"><span class="badge">GBP</span><h2>Google Business Profile optimization</h2><div class="step"><div class="n">1</div><div>Claim and verify at business.google.com.</div></div><div class="step"><div class="n">2</div><div>Fill business name, category, address, phone, hours, website, services.</div></div><div class="step"><div class="n">3</div><div>Add photos and videos regularly.</div></div><div class="step"><div class="n">4</div><div>Collect reviews and reply politely.</div></div><div class="step"><div class="n">5</div><div>Post updates, offers and events.</div></div><div class="tip">Keep <b>NAP consistency</b> (Name, Address, Phone) identical everywhere.</div></div>\`],
+["9. Audit & Reporting",\`<div class="card"><span class="badge">Audit</span><h2>SEO Audit Table</h2><div class="tw"><table><tr><th>Area</th><th>Check</th><th>Tool</th></tr><tr><td>Technical</td><td>Indexing, robots, sitemap, broken links, speed, HTTPS</td><td>Search Console, Screaming Frog, PageSpeed</td></tr><tr><td>On-page</td><td>Titles, meta, headings, duplicate content, alt text</td><td>Screaming Frog, Ahrefs, Semrush</td></tr><tr><td>Content</td><td>Intent match, outdated pages, keyword gaps</td><td>Google, Ahrefs, Semrush</td></tr><tr><td>Off-page</td><td>Backlink quality, toxic links</td><td>Ahrefs, Semrush</td></tr><tr><td>Local</td><td>GBP, reviews, NAP, citations</td><td>GBP dashboard, BrightLocal</td></tr></table></div></div>\`],
+["Projects",\`<div class="card"><span class="badge">Project 1</span><h2>Keyword research and mapping</h2><p>Find 30 keywords, note volume, KD, intent, and map to pages with 1 pillar + 5 clusters.</p></div><div class="card"><span class="badge">Project 2</span><h2>Optimize a small 5-page website</h2><p>Add titles, meta descriptions, H1s, clean URLs, sitemap, robots.txt, and connect GSC.</p></div><div class="card"><span class="badge">Project 3</span><h2>Full SEO audit</h2><p>Crawl with Screaming Frog and list the top 10 prioritized issues.</p></div><div class="card"><span class="badge">Project 4</span><h2>Local SEO setup</h2><p>Optimize a Google Business Profile and list on 10 directories with consistent NAP.</p></div><div class="card"><span class="badge">Project 5</span><h2>Link-building outreach</h2><p>Find 20 sites and write 3 outreach email templates.</p></div><div class="card"><span class="badge">Capstone</span><h2>Final 3-Month SEO Plan &amp; Report</h2><p>Combine everything into a complete portfolio-ready SEO plan.</p></div>\`]
+];
+let cur=0;const tb=document.getElementById('tabs'),sc=document.getElementById('secs');
+T.forEach((t,i)=>{const b=document.createElement('button');b.className='tab';b.textContent=t[0];b.onclick=()=>show(i);tb.appendChild(b);const d=document.createElement('div');d.className='sec';d.innerHTML=t[1];sc.appendChild(d)});
+function show(i){cur=i;[...tb.children].forEach((b,k)=>b.classList.toggle('on',k===i));[...sc.children].forEach((d,k)=>d.classList.toggle('on',k===i));tb.children[i].scrollIntoView({inline:'center',block:'nearest'});window.scrollTo({top:0,behavior:'smooth'})}
+function go(n){show(Math.min(T.length-1,Math.max(0,cur+n)))}
+show(0);
+<\/script></body></html>`
+                    },
+                    {
+                        id: "dm-4",
+                        title: "Module 4: Social Media Marketing",
+                        fileName: "Module 4_ Social Media Marketing Study Guide.html",
+                        meta: "Interactive Guide • 9 Tabs & Projects",
+                        htmlDoc: `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Module 4: Social Media Marketing Study Guide</title>
+<style>
+:root{--bg:#f6f5fb;--card:#fff;--tx:#1b1d2a;--tx2:#4a4f66;--tx3:#8087a0;--bd:#e5e3f0;--ac:#d6249f;--acs:#fdeaf6;--ex:#ecfaf3;--exb:#0f6b46;--tip:#fff6e5;--tipb:#8a5200}
+:root[data-theme="dark"]{--bg:#15131d;--card:#201e2e;--tx:#f0eefa;--tx2:#b9b6d0;--tx3:#8a87a0;--bd:#332f48;--ac:#ff6fc8;--acs:#3a1f33;--ex:#12302a;--exb:#5fdba5;--tip:#352a12;--tipb:#ffc56b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+.hero{background:linear-gradient(135deg,#f58529,#dd2a7b 50%,#515bd4);color:#fff;border-radius:20px;padding:26px 24px;margin-bottom:18px}
+.hero small{opacity:.9;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.hero h1{margin:6px 0;font-size:26px;line-height:1.25}
+.hero p{margin:0;opacity:.95;font-size:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;position:sticky;top:0;background:var(--bg);z-index:5}
+.tab{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx2);padding:8px 14px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.tab.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+:root[data-theme="dark"] .tab.on,:root[data-theme="dark"] .n{color:#1b1d2a}
+.sec{display:none}.sec.on{display:block}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--acs);color:var(--ac);margin-bottom:8px}
+h2{font-size:17px;margin:0 0 8px}p{margin:0 0 8px;color:var(--tx2)}b{color:var(--tx)}
+ul{margin:6px 0 8px;padding-left:20px;color:var(--tx2)}li{margin-bottom:4px}
+.ex,.tip{border-radius:12px;padding:11px 14px;font-size:14px;margin-top:10px;color:var(--tx2)}
+.ex{background:var(--ex);border-left:4px solid var(--exb)}
+.ex::before{content:"Real-world example";display:block;font-size:11px;font-weight:700;color:var(--exb);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.tip{background:var(--tip);border-left:4px solid var(--tipb)}
+.tip::before{content:"Remember";display:block;font-size:11px;font-weight:700;color:var(--tipb);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.step{display:flex;gap:12px;margin-bottom:10px}
+.n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ac);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.g>div{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--tx2)}.g b{display:block;margin-bottom:2px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:480px}
+th,td{border:1px solid var(--bd);padding:8px 10px;text-align:left;color:var(--tx2);vertical-align:top}
+th{background:var(--acs);color:var(--tx)}
+code{background:var(--acs);color:var(--ac);padding:1px 6px;border-radius:6px;font-size:13px}
+pre{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;overflow-x:auto;font-size:13px;color:var(--tx2);margin:8px 0;white-space:pre-wrap}
+.nav{display:flex;justify-content:space-between;margin-top:8px}
+.nav button{border:1px solid var(--bd);background:var(--card);color:var(--ac);padding:8px 16px;border-radius:10px;font:inherit;font-size:13px;cursor:pointer}
+</style></head><body><div class="wrap">
+<div class="hero"><small>Digital Marketing · Module 4</small><h1>Social Media Marketing</h1><p>Complete notes in simple English, with real-world examples and hands-on projects.</p></div>
+<div class="tabs" id="tabs"></div><div id="secs"></div>
+<div class="nav"><button onclick="go(-1)">← Previous</button><button onclick="go(1)">Next →</button></div>
+</div><script>
+const T=[
+["Introduction",\`<div class="card"><span class="badge">What</span><h2>What is Social Media Marketing?</h2><p><b>Social Media Marketing (SMM)</b> means using platforms like Instagram, Facebook, LinkedIn, YouTube and X to promote a brand, share useful content, talk to people and bring customers.</p><div class="g"><div><b>Organic</b>Free posts, Reels, Stories, comments. Slow but builds trust.</div><div><b>Paid</b>Ads on Meta, YouTube, LinkedIn. Fast results.</div><div><b>Community</b>Replying, DMs, groups, live sessions.</div><div><b>Influencer</b>Creators promote your product to their audience.</div></div></div><div class="card"><span class="badge">Why</span><h2>Why do businesses do it?</h2><ul><li>Huge audience, brand awareness, low cost, direct talk with customers, trust &amp; proof, targeted ads, measurable results.</li></ul></div>\`],
+["1. Platforms",\`<div class="card"><span class="badge">Ecosystems</span><h2>Platform guide</h2><div class="tw"><table><tr><th>Platform</th><th>Audience</th><th>Best content</th><th>Best for</th></tr><tr><td><b>Instagram</b></td><td>16–35, visual lovers</td><td>Reels, Stories, carousels</td><td>Fashion, food, D2C, creators</td></tr><tr><td><b>Facebook</b></td><td>25–55, groups and communities</td><td>Videos, groups, events, ads</td><td>Local business, community, ads</td></tr><tr><td><b>LinkedIn</b></td><td>Professionals, founders, recruiters</td><td>Text posts, documents, articles</td><td>B2B, jobs, personal brand</td></tr><tr><td><b>YouTube</b></td><td>All ages, learners</td><td>Long videos, Shorts</td><td>Education, reviews, evergreen content</td></tr><tr><td><b>X (Twitter)</b></td><td>News, tech, finance people</td><td>Short text, threads, live updates</td><td>Trends, support, thought leadership</td></tr><tr><td><b>GBP</b></td><td>Local searchers</td><td>Photos, offers, reviews, posts</td><td>Shops, clinics, services</td></tr></table></div></div>\`],
+["2. Strategy & Audience",\`<div class="card"><span class="badge">Strategy</span><h2>Building a social media strategy</h2><div class="step"><div class="n">1</div><div><b>Set SMART goals</b></div></div><div class="step"><div class="n">2</div><div><b>Know your audience</b></div></div><div class="step"><div class="n">3</div><div><b>Study competitors</b></div></div><div class="step"><div class="n">4</div><div><b>Choose platforms and content pillars</b></div></div><div class="step"><div class="n">5</div><div><b>Plan, post, measure, improve</b></div></div></div>\`],
+["3. Content Calendar",\`<div class="card"><span class="badge">30-Day Plan</span><h2>Sample Content Calendar</h2><div class="tw"><table><tr><th>Date</th><th>Platform</th><th>Format</th><th>Pillar</th><th>Idea</th><th>CTA</th></tr><tr><td>Mon</td><td>Instagram</td><td>Reel</td><td>Education</td><td>3 mistakes in home workouts</td><td>Save this</td></tr><tr><td>Wed</td><td>Instagram</td><td>Carousel</td><td>Diet tips</td><td>7-day high-protein veg plan</td><td>Share</td></tr><tr><td>Fri</td><td>LinkedIn</td><td>Text post</td><td>Story</td><td>How I started my gym</td><td>Comment</td></tr><tr><td>Sun</td><td>Instagram</td><td>Story</td><td>Engagement</td><td>Poll: Cardio or weights?</td><td>Vote</td></tr></table></div><div class="tip">Content mix: 40% educate, 30% entertain, 20% inspire/proof, 10% sell.</div></div>\`],
+["4. Hashtags & Reach",\`<div class="card"><span class="badge">Hashtags</span><h2>Hashtag tiers</h2><div class="g"><div><b>Big (1M+)</b>#fitness – hard to rank in.</div><div><b>Medium (50K–500K)</b>#homeworkoutindia – good balance.</div><div><b>Niche (under 50K)</b>#vegproteinrecipes – easier to be seen.</div><div><b>Brand / local</b>#FitWithRiya, #DelhiFoodie</div></div><div class="tip">Use 3–8 relevant hashtags. Saves and shares are stronger signals than likes.</div></div>\`],
+["5. Reels, Stories, Carousels",\`<div class="card"><span class="badge">Reels</span><h2>Reels virality strategy</h2><div class="step"><div class="n">1</div><div>Hook in 1–3 seconds.</div></div><div class="step"><div class="n">2</div><div>Deliver value fast (7–30 seconds).</div></div><div class="step"><div class="n">3</div><div>Keep the pace with captions and good audio.</div></div><div class="step"><div class="n">4</div><div>Loop or end with a CTA.</div></div></div><div class="card"><span class="badge">Carousels</span><h2>Multi-slide carousels</h2><div class="tw"><table><tr><th>Slide</th><th>What to put</th></tr><tr><td>1</td><td>Strong hook title</td></tr><tr><td>2–8</td><td>One point per slide, big text</td></tr><tr><td>9</td><td>Quick summary</td></tr><tr><td>10</td><td>CTA: save, share, follow</td></tr></table></div></div>\`],
+["6. YouTube & LinkedIn",\`<div class="card"><span class="badge">LinkedIn B2B</span><h2>LinkedIn DM Template</h2><pre>Hi Karan, I read your post on hiring challenges. We built a free checklist\nfor startups on this. Happy to share if useful. No pitch :)</pre></div>\`],
+["7. Analytics",\`<div class="card"><span class="badge">Metrics</span><h2>Key metrics</h2><div class="tw"><table><tr><th>Metric</th><th>Meaning</th><th>Why it matters</th></tr><tr><td>Reach</td><td>Unique people who saw content</td><td>Awareness</td></tr><tr><td>Impressions</td><td>Total times shown</td><td>Visibility</td></tr><tr><td>Engagement rate</td><td>(Likes+comments+saves+shares) ÷ reach × 100</td><td>Content quality</td></tr><tr><td>Watch time</td><td>How long people watch</td><td>Video success</td></tr><tr><td>Conversions, CPL</td><td>Leads/sales, cost per lead</td><td>Business results</td></tr></table></div></div>\`],
+["Projects",\`<div class="card"><span class="badge">Project 1</span><h2>Strategy for a business</h2><p>Goals, persona, 2 platforms, 4 pillars and 3 competitor comparisons.</p></div><div class="card"><span class="badge">Project 2</span><h2>30-day content calendar</h2><p>Build in Sheets/Notion, design 5 posts in Canva, schedule in Meta Business Suite.</p></div><div class="card"><span class="badge">Project 3</span><h2>Reels and carousel creation</h2><p>Shoot 3 Reels, create 2 carousels and 1 Story series with a poll.</p></div><div class="card"><span class="badge">Project 4</span><h2>YouTube and LinkedIn setup</h2><p>Channel banner, 1 video, 2 Shorts, optimized LinkedIn profile and 5 posts.</p></div><div class="card"><span class="badge">Project 5</span><h2>Analytics report</h2><p>Collect 30-day reach, engagement rate, top 3 posts and next month plan.</p></div><div class="card"><span class="badge">Capstone</span><h2>Full social media campaign</h2><p>Combine strategy, 30-day calendar, posted content and final report.</p></div>\`]
+];
+let cur=0;const tb=document.getElementById('tabs'),sc=document.getElementById('secs');
+T.forEach((t,i)=>{const b=document.createElement('button');b.className='tab';b.textContent=t[0];b.onclick=()=>show(i);tb.appendChild(b);const d=document.createElement('div');d.className='sec';d.innerHTML=t[1];sc.appendChild(d)});
+function show(i){cur=i;[...tb.children].forEach((b,k)=>b.classList.toggle('on',k===i));[...sc.children].forEach((d,k)=>d.classList.toggle('on',k===i));tb.children[i].scrollIntoView({inline:'center',block:'nearest'});window.scrollTo({top:0,behavior:'smooth'})}
+function go(n){show(Math.min(T.length-1,Math.max(0,cur+n)))}
+show(0);
+<\/script></body></html>`
+                    },
+                    {
+                        id: "dm-5",
+                        title: "Module 5: Social Media Content Creation",
+                        fileName: "Social Media Content Creation Module 5 Study Guide.html",
+                        meta: "Interactive Guide • 9 Tabs & Projects",
+                        htmlDoc: `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Module 5: Social Media Content Creation Study Guide</title>
+<style>
+:root{--bg:#fbf6f3;--card:#fff;--tx:#241a17;--tx2:#5b4a44;--tx3:#9a8a83;--bd:#efe2dc;--ac:#e0542c;--acs:#fdece6;--ex:#ecfaf3;--exb:#0f6b46;--tip:#fff6e5;--tipb:#8a5200}
+:root[data-theme="dark"]{--bg:#181210;--card:#231a17;--tx:#f7ece7;--tx2:#c9b5ad;--tx3:#9a8a83;--bd:#3a2c27;--ac:#ff8a63;--acs:#3d2019;--ex:#12302a;--exb:#5fdba5;--tip:#352a12;--tipb:#ffc56b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+.hero{background:linear-gradient(135deg,#f59e0b,#e0542c 50%,#c026d3);color:#fff;border-radius:20px;padding:26px 24px;margin-bottom:18px}
+.hero small{opacity:.9;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.hero h1{margin:6px 0;font-size:26px;line-height:1.25}
+.hero p{margin:0;opacity:.95;font-size:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;position:sticky;top:0;background:var(--bg);z-index:5}
+.tab{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx2);padding:8px 14px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.tab.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+:root[data-theme="dark"] .tab.on,:root[data-theme="dark"] .n{color:#181210}
+.sec{display:none}.sec.on{display:block}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--acs);color:var(--ac);margin-bottom:8px}
+h2{font-size:17px;margin:0 0 8px}p{margin:0 0 8px;color:var(--tx2)}b{color:var(--tx)}
+ul{margin:6px 0 8px;padding-left:20px;color:var(--tx2)}li{margin-bottom:4px}
+.ex,.tip{border-radius:12px;padding:11px 14px;font-size:14px;margin-top:10px;color:var(--tx2)}
+.ex{background:var(--ex);border-left:4px solid var(--exb)}
+.ex::before{content:"Real-world example";display:block;font-size:11px;font-weight:700;color:var(--exb);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.tip{background:var(--tip);border-left:4px solid var(--tipb)}
+.tip::before{content:"Remember";display:block;font-size:11px;font-weight:700;color:var(--tipb);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.step{display:flex;gap:12px;margin-bottom:10px}
+.n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ac);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.g>div{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--tx2)}.g b{display:block;margin-bottom:2px}
+.sw{display:flex;gap:6px;margin:8px 0}
+.sw span{flex:1;height:34px;border-radius:8px;font-size:11px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:460px}
+th,td{border:1px solid var(--bd);padding:8px 10px;text-align:left;color:var(--tx2);vertical-align:top}
+th{background:var(--acs);color:var(--tx)}
+code{background:var(--acs);color:var(--ac);padding:1px 6px;border-radius:6px;font-size:13px}
+pre{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;overflow-x:auto;font-size:13px;color:var(--tx2);margin:8px 0;white-space:pre-wrap}
+.nav{display:flex;justify-content:space-between;margin-top:8px}
+.nav button{border:1px solid var(--bd);background:var(--card);color:var(--ac);padding:8px 16px;border-radius:10px;font:inherit;font-size:13px;cursor:pointer}
+</style></head><body><div class="wrap">
+<div class="hero"><small>Digital Marketing · Module 5</small><h1>Social Media Content Creation</h1><p>Clean notes in simple English: Canva, Photoshop, post designs, thumbnails, banners and AI tools, with examples and projects.</p></div>
+<div class="tabs" id="tabs"></div><div id="secs"></div>
+<div class="nav"><button onclick="go(-1)">← Previous</button><button onclick="go(1)">Next →</button></div>
+</div><script>
+const T=[
+["1. Design Basics",\`<div class="card"><span class="badge">Colour</span><h2>Colour and fonts</h2><div class="sw"><span style="background:#e0542c">Main</span><span style="background:#241a17">Dark</span><span style="background:#f59e0b">Accent</span><span style="background:#fdece6;color:#241a17">Light</span></div><p>Use 3–4 colours and 2 fonts only. Min text size: 24px on a 1080px post.</p></div><div class="card"><span class="badge">Files</span><h2>File formats</h2><div class="tw"><table><tr><th>Format</th><th>Use for</th></tr><tr><td>PNG</td><td>Logos, transparent backgrounds, sharp text</td></tr><tr><td>JPG</td><td>Photos, smaller file size</td></tr><tr><td>MP4</td><td>Videos, Reels, animated posts</td></tr><tr><td>PDF</td><td>LinkedIn document carousels, print</td></tr><tr><td>SVG</td><td>Scalable vector logos and icons</td></tr></table></div></div>\`],
+["2. Canva Mastery",\`<div class="card"><span class="badge">Shortcuts</span><h2>Canva workflow &amp; shortcuts</h2><div class="tip">Shortcuts: <code>T</code> text, <code>R</code> rectangle, <code>L</code> line, <code>Ctrl/Cmd+D</code> duplicate, <code>Ctrl/Cmd+Z</code> undo, hold <code>Shift</code> to keep proportions.</div><div class="ex">A coaching institute used Bulk Create with 40 names and marks to turn a week's work into 30 minutes.</div></div>\`],
+["3. Photoshop Basics",\`<div class="card"><span class="badge">Tools</span><h2>Cropping, retouching and branding</h2><div class="tw"><table><tr><th>Task</th><th>Tool or method</th></tr><tr><td>Cropping</td><td>Crop Tool (<code>C</code>)</td></tr><tr><td>Cut-out</td><td>Select Subject, Object Selection + layer mask</td></tr><tr><td>Remove spots</td><td>Spot Healing Brush (<code>J</code>), Clone Stamp (<code>S</code>), Generative Fill</td></tr><tr><td>Colour &amp; light</td><td>Levels, Curves, Brightness/Contrast, Hue/Saturation</td></tr></table></div></div>\`],
+["4. Instagram Posts & Carousels",\`<div class="card"><span class="badge">Carousels</span><h2>Designing carousels (multi-slide)</h2><div class="tw"><table><tr><th>Slide</th><th>Content</th></tr><tr><td>1 – Cover</td><td>Bold hook + swipe hint</td></tr><tr><td>2–8 – Body</td><td>One point per slide, big headline + icon</td></tr><tr><td>9 – Recap</td><td>Quick summary or checklist</td></tr><tr><td>10 – CTA</td><td>Save this post, follow for more</td></tr></table></div></div>\`],
+["5. Stories, Reels & Thumbnails",\`<div class="card"><span class="badge">Thumbnails</span><h2>High-CTR YouTube thumbnails</h2><div class="g"><div><b>Size</b>1280×720 px (16:9), under 2 MB.</div><div><b>Face + emotion</b>Close-up expressive face.</div><div><b>3–4 big words</b>Adds to the title.</div><div><b>High contrast</b>Bright subject, simple background.</div></div></div>\`],
+["6. Facebook & LinkedIn",\`<div class="card"><span class="badge">Banners</span><h2>Web and promo banner checklist</h2><p>Headline (5–8 words), strong visual, big offer number, contrasting CTA, logo, urgency.</p></div>\`],
+["7. Offers, Festive & Product Visuals",\`<div class="card"><span class="badge">Offers</span><h2>Offer creatives</h2><p>Say <b>what, how much, till when and how to get it</b> in one look.</p></div>\`],
+["8. AI Tools & Resizing",\`<div class="card"><span class="badge">AI Prompt</span><h2>Image prompt formula</h2><pre>A fresh chocolate cake on a wooden table, warm morning light,\nsoft background blur, top-down view, brand colours orange and\ncream, space on the left for text, 4:5 ratio.</pre></div><div class="card"><span class="badge">Cheat Sheet</span><h2>Social media size cheat sheet</h2><div class="tw"><table><tr><th>Platform and use</th><th>Size (px)</th><th>Ratio</th></tr><tr><td>Instagram post</td><td>1080×1350</td><td>4:5</td></tr><tr><td>Instagram Story / Reel</td><td>1080×1920</td><td>9:16</td></tr><tr><td>YouTube thumbnail</td><td>1280×720</td><td>16:9</td></tr><tr><td>Facebook post / link</td><td>1080×1350 / 1200×628</td><td>4:5 / 1.91:1</td></tr><tr><td>LinkedIn post</td><td>1200×627 or 1080×1080</td><td>1.91:1 / 1:1</td></tr><tr><td>X (Twitter) post</td><td>1600×900</td><td>16:9</td></tr></table></div></div>\`],
+["Projects",\`<div class="card"><span class="badge">Project 1</span><h2>Brand kit</h2><p>Logo, 4 colours, 2 fonts, 3 Canva templates.</p></div><div class="card"><span class="badge">Project 2</span><h2>Photoshop practice</h2><p>Crop, cut-out, fix light, add logo, export PSD + PNG.</p></div><div class="card"><span class="badge">Project 3</span><h2>Instagram pack</h2><p>5 posts, 2 carousels, 5 Highlight covers, 3 Reel covers.</p></div><div class="card"><span class="badge">Project 4</span><h2>YouTube thumbnails A/B</h2><p>Design 2 thumbnails for 3 video titles and survey 10 people.</p></div><div class="card"><span class="badge">Project 5</span><h2>Festive campaign</h2><p>5-creative campaign: teaser, offer, product, countdown, thank-you.</p></div><div class="card"><span class="badge">Project 6</span><h2>AI + resizing workflow</h2><p>Generate 1 AI image and resize into 5 formats.</p></div><div class="card"><span class="badge">Capstone</span><h2>30-day content portfolio</h2><p>Full 30-day creative set with a one-page design report.</p></div>\`]
+];
+let cur=0;const tb=document.getElementById('tabs'),sc=document.getElementById('secs');
+T.forEach((t,i)=>{const b=document.createElement('button');b.className='tab';b.textContent=t[0];b.onclick=()=>show(i);tb.appendChild(b);const d=document.createElement('div');d.className='sec';d.innerHTML=t[1];sc.appendChild(d)});
+function show(i){cur=i;[...tb.children].forEach((b,k)=>b.classList.toggle('on',k===i));[...sc.children].forEach((d,k)=>d.classList.toggle('on',k===i));tb.children[i].scrollIntoView({inline:'center',block:'nearest'});window.scrollTo({top:0,behavior:'smooth'})}
+function go(n){show(Math.min(T.length-1,Math.max(0,cur+n)))}
+show(0);
+<\/script></body></html>`
+                    }
+                ]
+            },
+            {
+                id: "advanced-excel",
+                title: "Advanced Excel",
+                category: "office",
+                categoryLabel: "Office Tools",
+                icon: "bi-file-earmark-spreadsheet",
+                iconBg: "rgba(22, 163, 74, 0.12)",
+                iconColor: "#16a34a",
+                description: "Automate reporting and build interactive dashboards using lookup formulas, Pivot Tables, charts, and VBA basics.",
+                modules: [
+                    {
+                        id: "ex-1",
+                        title: "Module 1: Essential Formulas & Lookups",
+                        meta: "20 min read • XLOOKUP & IF",
+                        htmlContent: `
+                            <article class="note-article">
+                                <span class="course-badge mb-2 d-inline-block">Advanced Excel • Module 1</span>
+                                <h3>Power Formulas in Excel</h3>
+                                <p>Modern Excel functions dramatically speed up spreadsheet analysis and eliminate manual errors.</p>
+                                <div class="code-block-wrapper">
+                                    <div class="code-block-header">
+                                        <span>Excel Formula Examples</span>
+                                        <button class="btn btn-sm btn-outline-light py-0 px-2 copy-code-btn"><i class="bi bi-clipboard"></i> Copy</button>
+                                    </div>
+                                    <pre><code>=XLOOKUP(A2, D2:D100, E2:E100, "Not Found")
+=SUMIFS(Sales, Region, "North", Month, "Jan")
+=IF(B2>=40, "Pass", "Fail")</code></pre>
+                                </div>
+                            </article>
+                        `
+                    },
+                    {
+                        id: "ex-2",
+                        title: "Module 2: Pivot Tables & Slicers",
+                        meta: "25 min read • Summarization",
+                        htmlContent: `<article class="note-article"><h3>Dynamic Summaries</h3><p>Use Pivot Tables and interactive Slicers to slice and dice thousands of rows in seconds without writing formulas.</p></article>`
+                    },
+                    {
+                        id: "ex-3",
+                        title: "Module 3: Interactive Dashboards",
+                        meta: "30 min read • KPI Design",
+                        htmlContent: `<article class="note-article"><h3>Executive Dashboards</h3><p>Combine KPI cards, sparklines, conditional formatting, and combo charts into a single cohesive reporting sheet.</p></article>`
+                    },
+                    {
+                        id: "ex-4",
+                        title: "Module 4: VBA Macros Basics",
+                        meta: "25 min read • Automation",
+                        htmlContent: `<article class="note-article"><h3>Intro to VBA Automation</h3><p>Record and customize macros using the Visual Basic Editor to automate repetitive formatting and data export tasks.</p></article>`
+                    }
+                ]
+            }
+        ];
+
+        // Global UI State
+        let activeCategory = "all";
+        let activeSearch = "";
+        let currentOpenCourse = null;
+        let currentOpenModule = null;
+
+        $(document).ready(function () {
+            // Set current year in footer
+            $("#currentYear").text(new Date().getFullYear());
+
+            // 1. Initialize Theme from localStorage
+            const savedTheme = localStorage.getItem("vc_theme") || "light";
+            applyTheme(savedTheme);
+
+            $("#themeToggleBtn").on("click", function () {
+                const current = $("html").attr("data-theme");
+                const next = current === "light" ? "dark" : "light";
+                applyTheme(next);
+            });
+
+            function applyTheme(theme) {
+                $("html").attr("data-theme", theme);
+                localStorage.setItem("vc_theme", theme);
+                if (theme === "dark") {
+                    $("#themeIcon").removeClass("bi-moon-stars-fill").addClass("bi-sun-fill");
+                    document.documentElement.style.setProperty("--btn-close-filter", "invert(1) grayscale(100%) brightness(200%)");
+                } else {
+                    $("#themeIcon").removeClass("bi-sun-fill").addClass("bi-moon-stars-fill");
+                    document.documentElement.style.setProperty("--btn-close-filter", "none");
+                }
+                syncIframeTheme(theme);
+            }
+
+            function syncIframeTheme(theme) {
+                const iframe = document.getElementById("studyGuideFrame");
+                if (iframe && iframe.contentDocument && iframe.contentDocument.documentElement) {
+                    iframe.contentDocument.documentElement.setAttribute("data-theme", theme);
+                }
+            }
+
+            // 2. Render Courses Grid & Update Stats
+            function updateStats() {
+                const totalCourses = coursesData.length;
+                const totalModules = coursesData.reduce((sum, c) => sum + c.modules.length, 0);
+                $("#statCoursesCount").text(totalCourses);
+                $("#statModulesCount").text(totalModules);
+            }
+
+            function renderCourses() {
+                const $grid = $("#coursesGrid").empty();
+                const query = activeSearch.toLowerCase().trim();
+
+                const filtered = coursesData.filter(course => {
+                    const matchesCategory = activeCategory === "all" || course.category === activeCategory;
+                    const matchesSearch = !query ||
+                        course.title.toLowerCase().includes(query) ||
+                        course.description.toLowerCase().includes(query) ||
+                        course.modules.some(m => m.title.toLowerCase().includes(query));
+                    return matchesCategory && matchesSearch;
+                });
+
+                $("#resultsCounter").text(`Showing ${filtered.length} of ${coursesData.length} courses`);
+
+                if (filtered.length === 0) {
+                    $("#emptySearchState").removeClass("d-none");
+                    return;
+                }
+                $("#emptySearchState").addClass("d-none");
+
+                filtered.forEach(course => {
+                    const previewItems = course.modules.slice(0, 4).map(m =>
+                        `<li><i class="bi bi-check2-circle"></i><span>${m.title.replace(/^Module \d+:\s*/, "")}</span></li>`
+                    ).join("");
+
+                    const cardHtml = `
+                        <div class="col-md-6 col-xl-3 reveal visible">
+                            <div class="course-card">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div class="course-icon-box" style="background: ${course.iconBg}; color: ${course.iconColor};">
+                                        <i class="bi ${course.icon}"></i>
+                                    </div>
+                                    <span class="course-badge">${course.modules.length} Modules</span>
+                                </div>
+                                <h5 class="fw-bold mb-2">${course.title}</h5>
+                                <p class="text-muted small mb-0">${course.description}</p>
+                                <ul class="module-preview-list flex-grow-1">
+                                    ${previewItems}
+                                </ul>
+                                <button class="btn btn-accent w-100 open-course-btn d-flex align-items-center justify-content-center gap-2" data-course-id="${course.id}">
+                                    <i class="bi bi-book"></i> View Modules & Notes
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    $grid.append(cardHtml);
+                });
+            }
+
+            updateStats();
+            renderCourses();
+
+            // 3. Category Filter Pills Click Handler
+            $("#categoryFilterBar").on("click", ".filter-pill", function () {
+                $(".filter-pill").removeClass("active");
+                $(this).addClass("active");
+                activeCategory = $(this).data("category");
+                renderCourses();
+            });
+
+            // 4. Live Search Bar Handler
+            $("#liveSearchInput").on("input", function () {
+                activeSearch = $(this).val();
+                renderCourses();
+            });
+
+            $("#resetFiltersBtn").on("click", function () {
+                activeCategory = "all";
+                activeSearch = "";
+                $("#liveSearchInput").val("");
+                $(".filter-pill").removeClass("active").first().addClass("active");
+                renderCourses();
+            });
+
+            // 5. Open Interactive Notes Reader Modal
+            const notesModal = new bootstrap.Modal(document.getElementById("notesReaderModal"));
+
+            $(document).on("click", ".open-course-btn", function () {
+                const courseId = $(this).data("course-id");
+                const course = coursesData.find(c => c.id === courseId);
+                if (!course) return;
+
+                currentOpenCourse = course;
+                $("#readerCourseTitle").text(course.title);
+                $("#readerCourseIcon")
+                    .css({ background: course.iconBg, color: course.iconColor })
+                    .html(`<i class="bi ${course.icon}"></i>`);
+
+                const $list = $("#readerModuleList").empty();
+                course.modules.forEach((mod, idx) => {
+                    $list.append(`
+                        <button class="module-nav-item ${idx === 0 ? "active" : ""}" data-mod-id="${mod.id}">
+                            <i class="bi bi-file-earmark-text mt-1"></i>
+                            <div>
+                                <div class="fw-semibold">${mod.title}</div>
+                                <small class="text-muted">${mod.meta}</small>
+                            </div>
+                        </button>
+                    `);
+                });
+
+                if (course.modules.length > 0) {
+                    loadModuleContent(course.modules[0]);
+                }
+                notesModal.show();
+            });
+
+            // Switch module inside reader sidebar
+            $(document).on("click", ".module-nav-item", function () {
+                if (!currentOpenCourse) return;
+                $(".module-nav-item").removeClass("active");
+                $(this).addClass("active");
+                const modId = $(this).data("mod-id");
+                const mod = currentOpenCourse.modules.find(m => m.id === modId);
+                if (mod) loadModuleContent(mod);
+            });
+
+            function loadModuleContent(mod) {
+                currentOpenModule = mod;
+                $("#readerModuleSubtitle").text(mod.title);
+                const $pane = $("#readerContentArea");
+                const currentTheme = $("html").attr("data-theme") || "light";
+
+                $pane.fadeOut(150, function () {
+                    if (mod.htmlDoc) {
+                        // Embed complete interactive HTML Study Guide using iframe srcdoc
+                        $pane.html(`<iframe id="studyGuideFrame" class="note-iframe" style="min-height: 70vh;" title="${mod.title}"></iframe>`);
+                        const iframe = document.getElementById("studyGuideFrame");
+                        iframe.onload = function () {
+                            syncIframeTheme(currentTheme);
+                        };
+                        iframe.srcdoc = mod.htmlDoc;
+                    } else if (mod.filePath) {
+                        $pane.html(`
+                            <div class="alert alert-light border small d-flex justify-content-between align-items-center mb-3" style="background: var(--bg-surface-alt); border-color: var(--border-color) !important; color: var(--text-secondary);">
+                                <span><i class="bi bi-folder2-open me-1"></i> Loading local file: <code>${mod.filePath}</code></span>
+                            </div>
+                            <iframe id="studyGuideFrame" src="${mod.filePath}" class="note-iframe" title="${mod.title}"></iframe>
+                        `);
+                    } else {
+                        $pane.html(mod.htmlContent || "<p>No content available for this module.</p>");
+                    }
+                    $pane.fadeIn(220);
+                });
+            }
+
+            // Toggle Fullscreen inside Notes Reader modal
+            $("#toggleFullscreenBtn").on("click", function () {
+                const $dialog = $("#notesReaderModal .modal-dialog");
+                $dialog.toggleClass("modal-fullscreen");
+                const isFull = $dialog.hasClass("modal-fullscreen");
+                $(this).find("i").toggleClass("bi-arrows-fullscreen", !isFull).toggleClass("bi-fullscreen-exit", isFull);
+            });
+
+            // 6. Copy Code Button inside Notes Reader
+            $(document).on("click", ".copy-code-btn", function () {
+                const codeText = $(this).closest(".code-block-wrapper").find("code").text();
+                const $btn = $(this);
+                const temp = $("<textarea>").val(codeText).appendTo("body").select();
+                document.execCommand("copy");
+                temp.remove();
+
+                $btn.html('<i class="bi bi-check2"></i> Copied!');
+                showToast("Code copied to clipboard!");
+                setTimeout(() => $btn.html('<i class="bi bi-clipboard"></i> Copy'), 1800);
+            });
+
+            // 7. Open Note in New Tab & Download Note (.html)
+            function buildStandaloneHtml(title, bodyHtml) {
+                return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${title} - VedicCoding Notes</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>body{font-family:Inter,sans-serif;padding:2rem;max-width:900px;margin:auto;line-height:1.7;color:#0f172a}pre{background:#1e293b;color:#f8fafc;padding:1rem;border-radius:10px;overflow-x:auto}.note-callout{background:#f0fdfa;border-left:4px solid #0f766e;padding:1rem;border-radius:6px;margin:1rem 0}</style>
+</head>
+<body>${bodyHtml}</body>
+</html>`;
+            }
+
+            $("#openNewTabBtn").on("click", function () {
+                if (!currentOpenModule) return;
+                if (currentOpenModule.htmlDoc) {
+                    const blob = new Blob([currentOpenModule.htmlDoc], { type: "text/html" });
+                    window.open(URL.createObjectURL(blob), "_blank");
+                } else if (currentOpenModule.filePath) {
+                    window.open(currentOpenModule.filePath, "_blank");
+                } else {
+                    const blob = new Blob([buildStandaloneHtml(currentOpenModule.title, currentOpenModule.htmlContent)], { type: "text/html" });
+                    window.open(URL.createObjectURL(blob), "_blank");
+                }
+            });
+
+            $("#downloadNoteBtn").on("click", function () {
+                if (!currentOpenModule) return;
+                const fileName = currentOpenModule.fileName || (currentOpenModule.title.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".html");
+                if (currentOpenModule.htmlDoc) {
+                    const blob = new Blob([currentOpenModule.htmlDoc], { type: "text/html" });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = fileName;
+                    a.click();
+                    URL.revokeObjectURL(url);
+                } else if (currentOpenModule.filePath) {
+                    const a = document.createElement("a");
+                    a.href = currentOpenModule.filePath;
+                    a.download = fileName;
+                    a.click();
+                } else {
+                    const blob = new Blob([buildStandaloneHtml(currentOpenModule.title, currentOpenModule.htmlContent)], { type: "text/html" });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = fileName;
+                    a.click();
+                    URL.revokeObjectURL(url);
+                }
+                showToast(`Downloaded ${fileName}`);
+            });
+
+            // 9. Smooth Toast Notification Helper
+            function showToast(message) {
+                const id = "toast-" + Date.now();
+                const html = `
+                    <div id="${id}" class="toast align-items-center text-bg-dark border-0 show mb-2" role="alert" style="border-radius: 10px;">
+                        <div class="d-flex">
+                            <div class="toast-body small"><i class="bi bi-check-circle-fill text-success me-2"></i>${message}</div>
+                            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                        </div>
+                    </div>
+                `;
+                $("#toastContainer").append(html);
+                setTimeout(() => $(`#${id}`).fadeOut(300, function () { $(this).remove(); }), 2800);
+            }
+
+            // 10. Scroll Reveal Animation using Intersection Observer
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
